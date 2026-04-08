@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho &mdash; Solar Lab</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>body,h1,h2,h3,h4,h5,h6,button,input,select,textarea{font-family:'Times New Roman',Times,serif!important;}</style>
+</head>
+<body>
+    <nav class="navbar"><div class="container"><div class="navbar-content">
+        <a href="index.html" class="logo"><img src="midia/solar.png" alt="Solar Lab"><span>Solar<span style="color:var(--primary)">Lab</span></span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </div></div></nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer">
+        <p class="nav-drawer-header">Navega&ccedil;&atilde;o</p>
+        <a href="index.html#projeto" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Projeto</a>
+        <a href="index.html#objetivos" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3"/></svg>Objetivos</a>
+        <a href="index.html#metodologia" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Metodologia</a>
+        <a href="componentes.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Componentes</a>
+        <a href="banco.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>Banco de Dados</a>
+        <a href="loja.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Loja</a>
+        <a href="jogo.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01M17 12h.01M7 12h.01"/></svg>Jogo
+        </a>
+        <a href="manual.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Manual
+        </a>
+        <a href="firmware.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Firmware
+        </a>
+        <a href="auth.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Entrar</a>
+        <div class="nav-drawer-footer">Solar Lab &copy; 2026 &middot; IFSP Bauru</div>
+    </nav>
+
+    <section class="hero-carrinho">
+        <div class="container">
+            <h1>&#128722; Seu Carrinho</h1>
+            <p>Revise os itens selecionados antes de finalizar o pedido</p>
+        </div>
+    </section>
+
+    <section class="carrinho-section">
+        <div class="container">
+            <div class="carrinho-grid" id="carrinhoGrid">
+                <div id="carrinhoItens">
+                    <div id="carrinhoVazio" class="cart-empty" style="display:none">
+                        <div class="cart-empty-icon">&#128722;</div>
+                        <h3>Seu carrinho est&aacute; vazio</h3>
+                        <p>Adicione componentes para come&ccedil;ar seu pedido.</p>
+                        <a href="loja.html" class="btn btn-primary">&#8592; Voltar para Loja</a>
+                    </div>
+                    <div id="carrinhoLista"></div>
+                </div>
+
+                <div class="order-summary">
+                    <div class="summary-header"><h3>&#128203; Resumo do Pedido</h3></div>
+                    <div class="summary-body">
+                        <div class="summary-row"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+                        <div class="summary-row"><span>Frete estimado</span><span id="frete" style="color:var(--success)">—</span></div>
+                        <div class="summary-row"><span>Desconto</span><span id="desconto">R$ 0,00</span></div>
+                        <div class="summary-row" style="font-weight:800;font-size:1.05rem;border-top:2px solid var(--border);margin-top:.5rem;padding-top:1rem">
+                            <span>Total</span><span class="summary-total" id="total">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="summary-footer">
+                        <div class="coupon-input">
+                            <input type="text" id="cupomInput" placeholder="C&oacute;digo de cupom">
+                            <button onclick="aplicarCupom()">Aplicar</button>
+                        </div>
+                        <p id="cupomMsg" style="font-size:.82rem;margin-top:.4rem;min-height:1.2em"></p>
+                        <button class="btn btn-primary checkout-btn" onclick="finalizar()">Finalizar Pedido &#8594;</button>
+                        <a href="loja.html" style="display:block;text-align:center;margin-top:.75rem;font-size:.875rem;color:var(--text-muted)">&#8592; Continuar comprando</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer"><div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo" style="margin-bottom:1rem"><img src="midia/solar.png" alt="" style="filter:brightness(0) invert(1)"><span style="color:#fff">Solar<span style="color:var(--accent)">Lab</span></span></div>
+                <p>Sistema de rastreamento solar automatizado &mdash; IFSP Bauru.</p>
+                <div class="footer-social"><a href="#" class="social-icon"><img src="midia/Linkedin.png" alt="LinkedIn"></a><a href="#" class="social-icon"><img src="midia/X.png" alt="X"></a></div>
+            </div>
+            <div class="footer-section"><h4>Projeto</h4><ul><li><a href="index.html#projeto">Sobre</a></li><li><a href="componentes.html">Componentes</a></li><li><a href="banco.html">Banco de Dados</a></li></ul></div>
+            <div class="footer-section"><h4>Loja</h4><ul><li><a href="loja.html">Produtos</a></li><li><a href="carrinho.html">Carrinho</a></li><li><a href="#">Pedidos</a></li></ul></div>
+            <div class="footer-section"><h4>Institui&ccedil;&atilde;o</h4><ul><li><a href="#">IFSP Bauru</a></li><li><a href="auth.html">Entrar</a></li><li><a href="#">Contato</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><span>&copy; 2026 IFSP Campus Bauru. Todos os direitos reservados.</span><span>Projeto Integrador &mdash; Sistema de Rastreamento Solar</span></div>
+    </div></footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script src="js/carrinho.js"></script>
+</body>
+</html>

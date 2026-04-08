@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Componentes — Solar Lab</title>
+<link href="css/styles.css" rel="stylesheet"/>
+
+    <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+<nav class="navbar"><div class="container"><div class="navbar-content">
+<a class="logo" href="index.html"><img alt="Solar Lab" src="midia/solar.png"/><span>Solar<span style="color:var(--primary)">Lab</span></span></a>
+<button aria-label="Abrir menu" class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+</div></div></nav>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-drawer" id="navDrawer">
+<p class="nav-drawer-header">Navegação</p>
+<a class="nav-link" href="index.html#projeto"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>Projeto</a>
+<a class="nav-link" href="index.html#objetivos"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3"></path></svg>Objetivos</a>
+<a class="nav-link" href="index.html#metodologia"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg>Metodologia</a>
+<a class="nav-link active" href="componentes.html"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>Componentes</a>
+<a class="nav-link" href="banco.html"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"></path></svg>Banco de Dados</a>
+<a class="nav-link" href="loja.html"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" x2="21" y1="6" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg>Loja</a>
+<a class="nav-link" href="auth.html"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Entrar</a>
+<div class="nav-drawer-footer">Solar Lab © 2026 · IFSP Bauru</div>
+</nav>
+<section class="hero-componentes">
+<div class="container"><div class="hero-componentes-content">
+<span class="badge" style="margin-bottom:1rem;display:inline-flex">⚙ Hardware &amp; Eletrônica</span>
+<h1>Componentes do Sistema</h1>
+<p>Clique nos cards para ver os detalhes técnicos de cada componente</p>
+</div></div>
+</section>
+<section class="filter-section">
+<div class="container"><div class="filter-buttons">
+<button class="filter-btn active" data-filter="todos">Todos</button>
+<button class="filter-btn" data-filter="mecanico">Mecânico</button>
+<button class="filter-btn" data-filter="eletronico">Eletrônico</button>
+<button class="filter-btn" data-filter="sensor">Sensor</button>
+<button class="filter-btn" data-filter="controle">Controle</button>
+</div></div>
+</section>
+<section class="componentes-section">
+<div class="container">
+<div class="componentes-grid" id="componentesGrid">
+<!-- 1 Estrutura -->
+<div class="componente-card-wrapper" data-categoria="mecanico">
+<div class="componente-card-container">
+<div class="componente-card" id="card-1">
+<div class="componente-card-front">
+<div class="componente-image">
+<img alt="Estrutura Mecânica" src="midia/EstruturA.png"/>
+<span class="badge-categoria">Mecânico</span>
+</div>
+<div class="componente-content">
+<h3>Estrutura Mecânica — Tipo A</h3>
+<p class="componente-descricao">Base do sistema — conecta-se mecanicamente ao motor de passo Nema 17 através dos mancais de rolamento.</p><button class="flip-button" data-card-id="1" type="button"><span>↻</span> Ver Detalhes</button>
+</div>
+</div>
+<div class="componente-card-back">
+<div class="card-back-section">
+<h4 class="card-back-title">Especificações</h4>
+<ul class="card-specifications"><li>Material: Aço Metalon</li><li>Dimensão: 20x20mm</li><li>Tipo: Configuração A</li><li>Mancais: Rolamento</li></ul>
+</div>
+<div class="card-back-section">
+<h4 class="card-back-title">Funcionalidade</h4>
+<p>Fornece estabilidade mecânica e permite rotação suave da placa em dois eixos (azimute e elevação) para seguir o movimento do sol.</p>
+</div>
+<button class="flip-button" data-card-id="1" type="button"><span>↻</span> Voltar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 2 Nema 17 -->
+<div class="componente-card-wrapper" data-categoria="eletronico">
+<div class="componente-card-container">
+<div class="componente-card" id="card-2">
+<div class="componente-card-front">
+<div class="componente-image">
+<img alt="Motor Nema 17" src="midia/Nema17.png"/>
+<span class="badge-categoria">Eletrônico</span>
+</div>
+<div class="componente-content">
+<h3>Motor de Passo Nema 17</h3>
+<p class="componente-descricao">Ligado ao ESP-32 através da Ponte H, que fornece a corrente necessária com base nos sinais PWM do microcontrolador.</p><button class="flip-button" data-card-id="2" type="button"><span>↻</span> Ver Detalhes</button>
+</div>
+</div>
+<div class="componente-card-back">
+<div class="card-back-section">
+<h4 class="card-back-title">Especificações</h4>
+<ul class="card-specifications"><li>Modelo: Nema 17</li><li>Tipo: Bipolar</li><li>Torque: 0.4 Nm</li><li>Tensão: 12V</li></ul>
+</div>
+<div class="card-back-section">
+<h4 class="card-back-title">Funcionalidade</h4>
+<p>Executa os movimentos de rastreamento solar com precisão, ajustando a posição da placa em pequenos incrementos conforme os sensores detectam a melhor posição.</p>
+</div>
+<button class="flip-button" data-card-id="2" type="button"><span>↻</span> Voltar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 3 LDR -->
+<div class="componente-card-wrapper" data-categoria="sensor">
+<div class="componente-card-container">
+<div class="componente-card" id="card-3">
+<div class="componente-card-front">
+<div class="componente-image">
+<img alt="Sensor LDR" src="midia/LDR.png"/>
+<span class="badge-categoria">Sensor</span>
+</div>
+<div class="componente-content">
+<h3>Sensores LDR (Light Dependent Resistor)</h3>
+<p class="componente-descricao">Os 4 sensores conectam-se aos pinos analógicos do ESP-32 em configuração T invertido na estrutura.</p><button class="flip-button" data-card-id="3" type="button"><span>↻</span> Ver Detalhes</button>
+</div>
+</div>
+<div class="componente-card-back">
+<div class="card-back-section">
+<h4 class="card-back-title">Especificações</h4>
+<ul class="card-specifications"><li>Quantidade: 4 sensores</li><li>Configuração: T invertido</li><li>Faixa: 5–200kΩ</li><li>Sensibilidade: Alta</li></ul>
+</div>
+<div class="card-back-section">
+<h4 class="card-back-title">Funcionalidade</h4>
+<p>Comparam a intensidade de luz em diferentes pontos para determinar a direção do sol. O algoritmo move o motor para maximizar a irradiação capturada.</p>
+</div>
+<button class="flip-button" data-card-id="3" type="button"><span>↻</span> Voltar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 4 ACS712 -->
+<div class="componente-card-wrapper" data-categoria="sensor">
+<div class="componente-card-container">
+<div class="componente-card" id="card-4">
+<div class="componente-card-front">
+<div class="componente-image">
+<img alt="ACS712" src="midia/ACS712.png"/>
+<span class="badge-categoria">Sensor</span>
+</div>
+<div class="componente-content">
+<h3>Sensor de Corrente ACS712</h3>
+<p class="componente-descricao">Montado em série com a carga do painel e conectado a um pino analógico do ESP-32.</p><button class="flip-button" data-card-id="4" type="button"><span>↻</span> Ver Detalhes</button>
+</div>
+</div>
+<div class="componente-card-back">
+<div class="card-back-section">
+<h4 class="card-back-title">Especificações</h4>
+<ul class="card-specifications"><li>Modelo: ACS712</li><li>Faixa: ±5A a ±30A</li><li>Sensibilidade: 185 mV/A</li><li>Saída: Analógica</li></ul>
+</div>
+<div class="card-back-section">
+<h4 class="card-back-title">Funcionalidade</h4>
+<p>Fornece dados em tempo real sobre a corrente elétrica gerada, permitindo o cálculo de potência e análise da eficiência do rastreamento.</p>
+</div>
+<button class="flip-button" data-card-id="4" type="button"><span>↻</span> Voltar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 5 DS18B20 -->
+<div class="componente-card-wrapper" data-categoria="sensor">
+<div class="componente-card-container">
+<div class="componente-card" id="card-5">
+<div class="componente-card-front">
+<div class="componente-image">
+<img alt="DS18B20" src="midia/DS18B20.png"/>
+<span class="badge-categoria">Sensor</span>
+</div>
+<div class="componente-content">
+<h3>Sensor de Temperatura DS18B20</h3>
+<p class="componente-descricao">Conectado ao ESP-32 via protocolo OneWire (1 fio), com resistor pull-up de 4.7kΩ entre o pino de dados e o VCC.</p><button class="flip-button" data-card-id="5" type="button"><span>↻</span> Ver Detalhes</button>
+</div>
+</div>
+<div class="componente-card-back">
+<div class="card-back-section">
+<h4 class="card-back-title">Especificações</h4>
+<ul class="card-specifications"><li>Modelo: DS18B20</li><li>Interface: OneWire</li><li>Faixa: -55°C a +125°C</li><li>Precisão: ±0.5°C</li></ul>
+</div>
+<div class="card-back-section">
+<h4 class="card-back-title">Funcionalidade</h4>
+<p>Monitora a temperatura do painel e componentes eletrônicos, permitindo análise do impacto térmico na eficiência energética do sistema.</p>
+</div>
+<button class="flip-button" data-card-id="5" type="button"><span>↻</span> Voltar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 6 ESP32 -->
+<div class="componente-card-wrapper" data-categoria="controle">
+<div class="componente-card-container">
+<div class="componente-card" id="card-6">
+<div class="componente-card-front">
+<div class="componente-image">
+<img alt="ESP-32" src="midia/esp32.png"/>
+<span class="badge-categoria">Controle</span>
+</div>
+<div class="componente-content">
+<h3>Microcontrolador ESP-32</h3>
+<p class="componente-descricao">Hub central — conecta LDR, ACS712, DS18B20 e ZMPT101B nos pinos analógicos/digitais, controla a Ponte H e o MicroSD via SPI.</p><button class="flip-button" data-card-id="6" type="button"><span>↻</span> Ver Detalhes</button>
+</div>
+</div>
+<div class="componente-card-back">
+<div class="card-back-section">
+<h4 class="card-back-title">Especificações</h4>
+<ul class="card-specifications"><li>CPU: Dual-core Xtensa LX6</li><li>Clock: 240 MHz</li><li>Wi-Fi: 802.11 b/g/n</li><li>Bluetooth: 4.2</li></ul>
+</div>
+<div class="card-back-section">
+<h4 class="card-back-title">Funcionalidade</h4>
+<p>Programado em C++ via Arduino IDE para processar dados dos sensores LDR, controlar o motor e calcular a eficiência energética em tempo real.</p>
+</div>
+<button class="flip-button" data-card-id="6" type="button"><span>↻</span> Voltar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 7 Ponte H -->
+<div class="componente-card-wrapper" data-categoria="eletronico">
+<div class="componente-card-container">
+<div class="componente-card" id="card-7">
+<div class="componente-card-front">
+<div class="componente-image">
+<img alt="Ponte H" src="midia/PonteH.png"/>
+<span class="badge-categoria">Eletrônico</span>
+</div>
+<div class="componente-content">
+<h3>Ponte H — Driver de Motor</h3>
+<p class="componente-descricao">Intermediário entre o ESP-32 e o motor Nema 17 — recebe sinais PWM do microcontrolador e aciona o motor com corrente adequada.</p><button class="flip-button" data-card-id="7" type="button"><span>↻</span> Ver Detalhes</button>
+</div>
+</div>
+<div class="componente-card-back">
+<div class="card-back-section">
+<h4 class="card-back-title">Especificações</h4>
+<ul class="card-specifications"><li>Corrente: até 2A por canal</li><li>Tensão: 5–35V</li><li>Canais: 2</li><li>Proteção térmica</li></ul>
+</div>
+<div class="card-back-section">
+<h4 class="card-back-title">Funcionalidade</h4>
+<p>Permite controle bidirecional do motor de passo com proteção contra sobrecorrente e temperatura, garantindo operação segura do sistema.</p>
+</div>
+<button class="flip-button" data-card-id="7" type="button"><span>↻</span> Voltar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 8 MicroSD -->
+<div class="componente-card-wrapper" data-categoria="controle">
+<div class="componente-card-container">
+<div class="componente-card" id="card-8">
+<div class="componente-card-front">
+<div class="componente-image">
+<img alt="MicroSD" src="midia/microsd.png"/>
+<span class="badge-categoria">Controle</span>
+</div>
+<div class="componente-content">
+<h3>Módulo Cartão MicroSD</h3>
+<p class="componente-descricao">Conectado ao ESP-32 via interface SPI (MOSI, MISO, SCK e CS), armazenando os dados coletados pelos sensores.</p><button class="flip-button" data-card-id="8" type="button"><span>↻</span> Ver Detalhes</button>
+</div>
+</div>
+<div class="componente-card-back">
+<div class="card-back-section">
+<h4 class="card-back-title">Especificações</h4>
+<ul class="card-specifications"><li>Tipo: MicroSD</li><li>Interface: SPI</li><li>Tensão: 3.3V</li><li>Capacidade: até 32GB</li></ul>
+</div>
+<div class="card-back-section">
+<h4 class="card-back-title">Funcionalidade</h4>
+<p>Permite registrar dados de operação do sistema, criando histórico de desempenho para análise de eficiência e diagnóstico.</p>
+</div>
+<button class="flip-button" data-card-id="8" type="button"><span>↻</span> Voltar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 9 ZMPT101B -->
+<div class="componente-card-wrapper" data-categoria="sensor">
+<div class="componente-card-container">
+<div class="componente-card" id="card-9">
+<div class="componente-card-front">
+<div class="componente-image">
+<img alt="ZMPT101B" src="midia/ZMPT101B.png"/>
+<span class="badge-categoria">Sensor</span>
+</div>
+<div class="componente-content">
+<h3>Sensor de Tensão ZMPT101B</h3>
+<p class="componente-descricao">Conectado a um pino analógico do ESP-32, monitorando a tensão AC gerada pelo painel solar.</p><button class="flip-button" data-card-id="9" type="button"><span>↻</span> Ver Detalhes</button>
+</div>
+</div>
+<div class="componente-card-back">
+<div class="card-back-section">
+<h4 class="card-back-title">Especificações</h4>
+<ul class="card-specifications"><li>Modelo: ZMPT101B</li><li>Tipo: Sensor de tensão AC</li><li>Tensão: até 250V</li><li>Saída: Analógica (0–5V)</li></ul>
+</div>
+<div class="card-back-section">
+<h4 class="card-back-title">Funcionalidade</h4>
+<p>Fornece medições de tensão para análise energética, permitindo otimização do ponto de máxima potência do painel.</p>
+</div>
+<button class="flip-button" data-card-id="9" type="button"><span>↻</span> Voltar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 10 Resistor 4k7 -->
+<div class="componente-card-wrapper" data-categoria="eletronico">
+<div class="componente-card-container">
+<div class="componente-card" id="card-10">
+<div class="componente-card-front">
+<div class="componente-image">
+<img alt="Resistor 4k7" src="midia/4k7.png"/>
+<span class="badge-categoria">Eletrônico</span>
+</div>
+<div class="componente-content">
+<h3>Resistor 4k7</h3>
+<p class="componente-descricao">Pull-up no DS18B20 — ligado entre o pino de dados do sensor e o VCC (3.3V) para garantir comunicação OneWire estável.</p><button class="flip-button" data-card-id="10" type="button"><span>↻</span> Ver Detalhes</button>
+</div>
+</div>
+<div class="componente-card-back">
+<div class="card-back-section">
+<h4 class="card-back-title">Especificações</h4>
+<ul class="card-specifications"><li>Resistência: 4.7kΩ</li><li>Tipo: Carbono</li><li>Potência: 1/4W</li><li>Tolerância: ±5%</li></ul>
+</div>
+<div class="card-back-section">
+<h4 class="card-back-title">Funcionalidade</h4>
+<p>Garante níveis lógicos corretos nos circuitos digitais, essencial para comunicação confiável entre componentes via protocolo OneWire.</p>
+</div>
+<button class="flip-button" data-card-id="10" type="button"><span>↻</span> Voltar</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="footer"><div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<div class="logo" style="margin-bottom:1rem"><img alt="" src="midia/solar.png" style="filter:brightness(0) invert(1)"/><span style="color:#fff">Solar<span style="color:var(--accent)">Lab</span></span></div>
+<p>Sistema de rastreamento solar automatizado — IFSP Bauru.</p>
+<div class="footer-social"><a class="social-icon" href="#"><img alt="LinkedIn" src="midia/Linkedin.png"/></a><a class="social-icon" href="#"><img alt="X" src="midia/X.png"/></a></div>
+</div>
+<div class="footer-section"><h4>Projeto</h4><ul><li><a href="index.html#projeto">Sobre</a></li><li><a href="index.html#objetivos">Objetivos</a></li><li><a href="componentes.html">Componentes</a></li></ul></div>
+<div class="footer-section"><h4>Documentação</h4><ul><li><a href="banco.html">Banco de Dados</a></li><li><a href="banco.html">DER</a></li><li><a href="banco.html">Dicionário de Dados</a></li></ul></div>
+<div class="footer-section"><h4>Instituição</h4><ul><li><a href="#">IFSP Bauru</a></li><li><a href="loja.html">Loja</a></li><li><a href="auth.html">Entrar</a></li></ul></div>
+</div>
+<div class="footer-bottom"><span>© 2026 IFSP Campus Bauru. Todos os direitos reservados.</span><span>Projeto Integrador — Sistema de Rastreamento Solar</span></div>
+</div></footer>
+<script src="js/nav.js"></script>
+    <script src="js/main.js"></script>
+
+    <script src="js/componentes.js"></script>
+</body>
+</html>

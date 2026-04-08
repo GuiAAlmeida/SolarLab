@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firmware ESP-32 — Solar Lab</title>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <link rel="stylesheet" href="css/firmware.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo">
+                    <img src="midia/solar.png" alt="Solar Lab">
+                    <span>Solar<span style="color:var(--primary)">Lab</span></span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer">
+        <p class="nav-drawer-header">Navegação</p>
+        <a href="index.html#projeto" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Projeto</a>
+        <a href="componentes.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Componentes</a>
+        <a href="manual.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Manual</a>
+        <a href="firmware.html" class="nav-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Firmware</a>
+        <a href="banco.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>Banco de Dados</a>
+        <a href="auth.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Entrar</a>
+        <div class="nav-drawer-footer">Solar Lab &copy; 2026 &middot; IFSP Bauru</div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-firmware">
+        <div class="container">
+            <div class="hero-firmware-content">
+                <span class="badge" style="margin-bottom:1rem;display:inline-flex">&#128187; C++ / Arduino Framework</span>
+                <h1>Firmware do <span style="color:var(--accent)">ESP-32</span></h1>
+                <p>Código para coleta e cálculo das informações do sistema de rastreamento solar — escrito em C++ para Arduino Framework.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISÃO GERAL -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Estrutura do <span>Firmware</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="explain-grid">
+                <div class="explain-card">
+                    <h4>📡 Leitura de Sensores</h4>
+                    <p>Lê os valores analógicos dos LDRs, ACS712 e ZMPT101B via ADC, e o DS18B20 via OneWire.</p>
+                </div>
+                <div class="explain-card">
+                    <h4>⚙️ Controle do Motor</h4>
+                    <p>Compara os valores dos LDRs e aciona o motor Nema 17 via Ponte H para alinhar a placa com o sol.</p>
+                </div>
+                <div class="explain-card">
+                    <h4>📊 Cálculo de Eficiência</h4>
+                    <p>Calcula P = V × I, G estimado e η = P / (G × A) a cada ciclo de leitura.</p>
+                </div>
+                <div class="explain-card">
+                    <h4>💾 Registro em CSV</h4>
+                    <p>Grava os dados coletados no cartão MicroSD em formato CSV com timestamp.</p>
+                </div>
+            </div>
+
+            <!-- FÓRMULAS -->
+            <div class="table-wrapper" style="margin-top:1.5rem">
+                <h3>Equações Implementadas</h3>
+                <div class="table-scroll">
+                    <table class="formula-table">
+                        <thead><tr><th>Variável</th><th>Equação no Código</th><th>Unidade</th><th>Descrição</th></tr></thead>
+                        <tbody>
+                            <tr><td>Tensão (V)</td><td><code>voltage = (adc_raw / 4095.0) * 3.3 * V_FACTOR</code></td><td>V</td><td>Conversão ADC para tensão real</td></tr>
+                            <tr><td>Corrente (I)</td><td><code>current = ((adc_raw / 4095.0 * 3.3) - 2.5) / 0.185</code></td><td>A</td><td>ACS712: offset 2.5V, 185mV/A</td></tr>
+                            <tr><td>Potência (P)</td><td><code>power = voltage * current</code></td><td>W</td><td>Potência elétrica instantânea</td></tr>
+                            <tr><td>Irradiação (G)</td><td><code>irradiance = power / (PANEL_AREA * PANEL_EFF)</code></td><td>W/m²</td><td>Estimativa a partir da potência gerada</td></tr>
+                            <tr><td>Eficiência (η)</td><td><code>efficiency = power / (irradiance * PANEL_AREA)</code></td><td>—</td><td>Adimensional — máx. 0.18 (18%)</td></tr>
+                            <tr><td>Energia (E)</td><td><code>energy += power * (dt / 3600.0)</code></td><td>Wh</td><td>Integração ao longo do tempo</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓDIGO PRINCIPAL -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Código <span>Principal</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Firmware completo do ESP-32 para o sistema de rastreamento solar — Arduino Framework (C++).</p>
+            </div>
+
+            <!-- INCLUDES E DEFINES -->
+            <div class="code-section">
+                <div class="code-header">
+                    <div class="code-header-left">
+                        <div class="code-dot" style="background:#ff5f56"></div>
+                        <div class="code-dot" style="background:#ffbd2e"></div>
+                        <div class="code-dot" style="background:#27c93f"></div>
+                        <span class="code-title">solar_tracker.ino — Inclusões e Configurações</span>
+                    </div>
+                    <span class="code-lang">C++</span>
+                </div>
+                <div class="code-body">
+<pre><span class="cm">// ================================================================
+//  Solar Lab — Sistema de Rastreamento Solar Automatizado
+//  IFSP Bauru — Projeto Integrador 2026
+//  Microcontrolador: ESP-32
+//  Framework: Arduino (via PlatformIO ou Arduino IDE)
+// ================================================================</span>
+
+<span class="pp">#include</span> <span class="st">&lt;Arduino.h&gt;</span>
+<span class="pp">#include</span> <span class="st">&lt;OneWire.h&gt;</span>           <span class="cm">// Comunicação OneWire (DS18B20)</span>
+<span class="pp">#include</span> <span class="st">&lt;DallasTemperature.h&gt;</span>  <span class="cm">// Biblioteca temperatura DS18B20</span>
+<span class="pp">#include</span> <span class="st">&lt;SD.h&gt;</span>                <span class="cm">// Cartão MicroSD</span>
+<span class="pp">#include</span> <span class="st">&lt;SPI.h&gt;</span>               <span class="cm">// Protocolo SPI (MicroSD)</span>
+<span class="pp">#include</span> <span class="st">&lt;Wire.h&gt;</span>              <span class="cm">// I2C (reservado para expansão)</span>
+
+<span class="cm">// ========== PINOS ========================================</span>
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_LDR_N</span>  = <span class="nu">32</span>;   <span class="cm">// LDR Norte</span>
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_LDR_S</span>  = <span class="nu">33</span>;   <span class="cm">// LDR Sul</span>
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_LDR_L</span>  = <span class="nu">34</span>;   <span class="cm">// LDR Leste (somente leitura)</span>
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_LDR_O</span>  = <span class="nu">35</span>;   <span class="cm">// LDR Oeste (somente leitura)</span>
+
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_TEMP</span>   = <span class="nu">4</span>;    <span class="cm">// DS18B20 — OneWire</span>
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_ACS</span>    = <span class="nu">36</span>;   <span class="cm">// ACS712 — corrente (somente leitura)</span>
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_ZMPT</span>   = <span class="nu">39</span>;   <span class="cm">// ZMPT101B — tensão (somente leitura)</span>
+
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_MOTOR_A1</span> = <span class="nu">25</span>; <span class="cm">// Ponte H canal A — direção</span>
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_MOTOR_A2</span> = <span class="nu">26</span>; <span class="cm">// Ponte H canal A — PWM</span>
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_MOTOR_B1</span> = <span class="nu">27</span>; <span class="cm">// Ponte H canal B — direção</span>
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_MOTOR_B2</span> = <span class="nu">14</span>; <span class="cm">// Ponte H canal B — PWM</span>
+
+<span class="kw">const</span> <span class="ty">int</span> <span class="va">PIN_SD_CS</span>  = <span class="nu">5</span>;    <span class="cm">// MicroSD — Chip Select</span>
+
+<span class="cm">// ========== CONSTANTES FÍSICAS ===========================</span>
+<span class="kw">const</span> <span class="ty">float</span> <span class="va">PANEL_AREA</span>       = <span class="nu">0.0637</span>;  <span class="cm">// m² — Sinosola SA10-36P</span>
+<span class="kw">const</span> <span class="ty">float</span> <span class="va">PANEL_EFF_NOM</span>    = <span class="nu">0.18</span>;   <span class="cm">// 18% — eficiência nominal</span>
+<span class="kw">const</span> <span class="ty">float</span> <span class="va">TEMP_COEFF</span>       = <span class="nu">-0.004</span>; <span class="cm">// -0.4%/°C acima de 25°C (STC)</span>
+<span class="kw">const</span> <span class="ty">float</span> <span class="va">V_REF</span>            = <span class="nu">3.3</span>;    <span class="cm">// V — tensão referência ADC</span>
+<span class="kw">const</span> <span class="ty">float</span> <span class="va">ADC_RESOLUTION</span>   = <span class="nu">4095.0</span>; <span class="cm">// 12-bit ADC do ESP-32</span>
+<span class="kw">const</span> <span class="ty">float</span> <span class="va">ACS_OFFSET</span>       = <span class="nu">2.5</span>;    <span class="cm">// V — offset ACS712 sem corrente</span>
+<span class="kw">const</span> <span class="ty">float</span> <span class="va">ACS_SENSITIVITY</span>  = <span class="nu">0.185</span>;  <span class="cm">// V/A — sensibilidade ACS712-5A</span>
+<span class="kw">const</span> <span class="ty">float</span> <span class="va">V_FACTOR</span>         = <span class="nu">5.0</span>;    <span class="cm">// Fator divisor tensão ZMPT101B</span>
+
+<span class="cm">// ========== MOTOR ==========================================</span>
+<span class="kw">const</span> <span class="ty">int</span>   <span class="va">MOTOR_SPEED</span>       = <span class="nu">180</span>;    <span class="cm">// PWM 0-255</span>
+<span class="kw">const</span> <span class="ty">int</span>   <span class="va">LDR_THRESHOLD</span>    = <span class="nu">50</span>;     <span class="cm">// Diferença mín. para acionar motor</span>
+<span class="kw">const</span> <span class="ty">unsigned long</span> <span class="va">SAMPLE_MS</span>= <span class="nu">2000</span>;  <span class="cm">// Intervalo de leitura (ms)</span>
+<span class="kw">const</span> <span class="ty">unsigned long</span> <span class="va">LOG_MS</span>   = <span class="nu">10000</span>; <span class="cm">// Intervalo de registro no SD (ms)</span>
+
+<span class="cm">// ========== OBJETOS ======================================</span>
+OneWire           <span class="va">oneWire</span>(<span class="va">PIN_TEMP</span>);
+DallasTemperature <span class="va">sensors</span>(&amp;<span class="va">oneWire</span>);
+
+<span class="cm">// ========== VARIÁVEIS GLOBAIS ============================</span>
+<span class="ty">float</span> <span class="va">voltage</span>    = <span class="nu">0</span>;
+<span class="ty">float</span> <span class="va">current</span>    = <span class="nu">0</span>;
+<span class="ty">float</span> <span class="va">power</span>      = <span class="nu">0</span>;
+<span class="ty">float</span> <span class="va">temperature</span>= <span class="nu">0</span>;
+<span class="ty">float</span> <span class="va">efficiency</span> = <span class="nu">0</span>;
+<span class="ty">float</span> <span class="va">irradiance</span> = <span class="nu">0</span>;
+<span class="ty">float</span> <span class="va">energy_wh</span>  = <span class="nu">0</span>;
+<span class="ty">unsigned long</span> <span class="va">lastSample</span> = <span class="nu">0</span>;
+<span class="ty">unsigned long</span> <span class="va">lastLog</span>    = <span class="nu">0</span>;
+<span class="ty">bool</span> <span class="va">sdOk</span> = <span class="kw">false</span>;
+</pre>
+                </div>
+            </div>
+
+            <!-- SETUP E FUNÇÕES DE LEITURA -->
+            <div class="code-section">
+                <div class="code-header">
+                    <div class="code-header-left">
+                        <div class="code-dot" style="background:#ff5f56"></div>
+                        <div class="code-dot" style="background:#ffbd2e"></div>
+                        <div class="code-dot" style="background:#27c93f"></div>
+                        <span class="code-title">solar_tracker.ino — setup() e Funções de Leitura</span>
+                    </div>
+                    <span class="code-lang">C++</span>
+                </div>
+                <div class="code-body">
+<pre><span class="cm">// ================================================================
+//  SETUP
+// ================================================================</span>
+<span class="ty">void</span> <span class="fn">setup</span>() {
+    Serial.<span class="fn">begin</span>(<span class="nu">115200</span>);
+    Serial.<span class="fn">println</span>(<span class="st">"[SolarLab] Iniciando sistema..."</span>);
+
+    <span class="cm">// Configura pinos do motor como saída</span>
+    <span class="fn">pinMode</span>(<span class="va">PIN_MOTOR_A1</span>, OUTPUT);
+    <span class="fn">pinMode</span>(<span class="va">PIN_MOTOR_A2</span>, OUTPUT);
+    <span class="fn">pinMode</span>(<span class="va">PIN_MOTOR_B1</span>, OUTPUT);
+    <span class="fn">pinMode</span>(<span class="va">PIN_MOTOR_B2</span>, OUTPUT);
+    <span class="fn">motorStop</span>();
+
+    <span class="cm">// Configura resolução ADC para 12 bits</span>
+    <span class="fn">analogReadResolution</span>(<span class="nu">12</span>);
+    <span class="fn">analogSetAttenuation</span>(ADC_11db); <span class="cm">// Faixa 0-3.3V</span>
+
+    <span class="cm">// Inicia sensor de temperatura</span>
+    <span class="va">sensors</span>.<span class="fn">begin</span>();
+    Serial.<span class="fn">println</span>(<span class="st">"[SolarLab] DS18B20 iniciado"</span>);
+
+    <span class="cm">// Inicia cartão MicroSD</span>
+    <span class="va">sdOk</span> = SD.<span class="fn">begin</span>(<span class="va">PIN_SD_CS</span>);
+    <span class="kw">if</span> (<span class="va">sdOk</span>) {
+        Serial.<span class="fn">println</span>(<span class="st">"[SolarLab] MicroSD OK"</span>);
+        <span class="fn">initCSV</span>(); <span class="cm">// Cria cabeçalho do arquivo</span>
+    } <span class="kw">else</span> {
+        Serial.<span class="fn">println</span>(<span class="st">"[SolarLab] AVISO: MicroSD não encontrado"</span>);
+    }
+
+    Serial.<span class="fn">println</span>(<span class="st">"[SolarLab] Sistema pronto!"</span>);
+}
+
+<span class="cm">// ================================================================
+//  LEITURA DE TENSÃO — ZMPT101B
+//  ADC → Tensão real via fator de escala do divisor resistivo
+// ================================================================</span>
+<span class="ty">float</span> <span class="fn">readVoltage</span>() {
+    <span class="ty">int</span> <span class="va">raw</span> = <span class="fn">analogRead</span>(<span class="va">PIN_ZMPT</span>);
+    <span class="ty">float</span> <span class="va">v_adc</span> = (<span class="va">raw</span> / <span class="va">ADC_RESOLUTION</span>) * <span class="va">V_REF</span>;
+    <span class="cm">// V_FACTOR compensa o divisor de tensão externo</span>
+    <span class="kw">return</span> <span class="va">v_adc</span> * <span class="va">V_FACTOR</span>;
+}
+
+<span class="cm">// ================================================================
+//  LEITURA DE CORRENTE — ACS712
+//  Saída centrada em 2.5V (sem corrente)
+//  Sensibilidade: 185 mV por Ampere
+// ================================================================</span>
+<span class="ty">float</span> <span class="fn">readCurrent</span>() {
+    <span class="cm">// Média de 20 amostras para reduzir ruído</span>
+    <span class="ty">long</span> <span class="va">sum</span> = <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="ty">int</span> <span class="va">i</span> = <span class="nu">0</span>; <span class="va">i</span> &lt; <span class="nu">20</span>; <span class="va">i</span>++) {
+        <span class="va">sum</span> += <span class="fn">analogRead</span>(<span class="va">PIN_ACS</span>);
+        <span class="fn">delayMicroseconds</span>(<span class="nu">500</span>);
+    }
+    <span class="ty">float</span> <span class="va">raw_avg</span> = <span class="va">sum</span> / <span class="nu">20.0</span>;
+    <span class="ty">float</span> <span class="va">v_adc</span>   = (<span class="va">raw_avg</span> / <span class="va">ADC_RESOLUTION</span>) * <span class="va">V_REF</span>;
+    <span class="cm">// Subtraí o offset de 2.5V e divide pela sensibilidade</span>
+    <span class="ty">float</span> <span class="va">amperes</span> = (<span class="va">v_adc</span> - <span class="va">ACS_OFFSET</span>) / <span class="va">ACS_SENSITIVITY</span>;
+    <span class="cm">// Descarta leituras negativas (ruído ADC)</span>
+    <span class="kw">return</span> (<span class="va">amperes</span> &lt; <span class="nu">0</span>) ? <span class="nu">0</span> : <span class="va">amperes</span>;
+}
+
+<span class="cm">// ================================================================
+//  LEITURA DE TEMPERATURA — DS18B20
+// ================================================================</span>
+<span class="ty">float</span> <span class="fn">readTemperature</span>() {
+    <span class="va">sensors</span>.<span class="fn">requestTemperatures</span>();
+    <span class="ty">float</span> <span class="va">t</span> = <span class="va">sensors</span>.<span class="fn">getTempCByIndex</span>(<span class="nu">0</span>);
+    <span class="cm">// Retorna 25°C como fallback se sensor não encontrado</span>
+    <span class="kw">return</span> (<span class="va">t</span> == DEVICE_DISCONNECTED_C) ? <span class="nu">25.0</span> : <span class="va">t</span>;
+}
+
+<span class="cm">// ================================================================
+//  CÁLCULO DE EFICIÊNCIA
+//  η = P / (G × A)
+//  Com correção de temperatura: η_real = η_nom × (1 + TEMP_COEFF × ΔT)
+// ================================================================</span>
+<span class="ty">void</span> <span class="fn">calculateEfficiency</span>(<span class="ty">float</span> <span class="va">P</span>, <span class="ty">float</span> <span class="va">T</span>) {
+    <span class="cm">// Correção de eficiência por temperatura</span>
+    <span class="ty">float</span> <span class="va">delta_T</span>   = <span class="va">T</span> - <span class="nu">25.0</span>;  <span class="cm">// ΔT em relação à temperatura STC (25°C)</span>
+    <span class="ty">float</span> <span class="va">eta_real</span> = <span class="va">PANEL_EFF_NOM</span> * (<span class="nu">1.0</span> + <span class="va">TEMP_COEFF</span> * <span class="va">delta_T</span>);
+    <span class="va">eta_real</span> = <span class="fn">constrain</span>(<span class="va">eta_real</span>, <span class="nu">0.01</span>, <span class="nu">0.25</span>); <span class="cm">// Limita faixa válida</span>
+
+    <span class="cm">// Irradiância estimada a partir da potência e eficiência corrigida</span>
+    <span class="kw">if</span> (<span class="va">P</span> &gt; <span class="nu">0</span>) {
+        <span class="va">irradiance</span> = <span class="va">P</span> / (<span class="va">PANEL_AREA</span> * <span class="va">eta_real</span>);
+        <span class="va">irradiance</span> = <span class="fn">constrain</span>(<span class="va">irradiance</span>, <span class="nu">0</span>, <span class="nu">1200.0</span>); <span class="cm">// Máx. físico realista</span>
+        <span class="va">efficiency</span> = <span class="va">eta_real</span>;
+    } <span class="kw">else</span> {
+        <span class="va">irradiance</span> = <span class="nu">0</span>;
+        <span class="va">efficiency</span> = <span class="nu">0</span>;
+    }
+}
+</pre>
+                </div>
+            </div>
+
+            <!-- CONTROLE DO MOTOR -->
+            <div class="code-section">
+                <div class="code-header">
+                    <div class="code-header-left">
+                        <div class="code-dot" style="background:#ff5f56"></div>
+                        <div class="code-dot" style="background:#ffbd2e"></div>
+                        <div class="code-dot" style="background:#27c93f"></div>
+                        <span class="code-title">solar_tracker.ino — Controle do Motor e Loop Principal</span>
+                    </div>
+                    <span class="code-lang">C++</span>
+                </div>
+                <div class="code-body">
+<pre><span class="cm">// ================================================================
+//  CONTROLE DO MOTOR — RASTREAMENTO SOLAR
+//  Compara pares de LDRs e ajusta a posição da placa
+// ================================================================</span>
+
+<span class="ty">void</span> <span class="fn">motorForward</span>(<span class="ty">int</span> <span class="va">speed</span>) {
+    <span class="fn">analogWrite</span>(<span class="va">PIN_MOTOR_A2</span>, <span class="va">speed</span>);
+    <span class="fn">digitalWrite</span>(<span class="va">PIN_MOTOR_A1</span>, LOW);
+    <span class="fn">analogWrite</span>(<span class="va">PIN_MOTOR_B2</span>, <span class="va">speed</span>);
+    <span class="fn">digitalWrite</span>(<span class="va">PIN_MOTOR_B1</span>, LOW);
+}
+
+<span class="ty">void</span> <span class="fn">motorBackward</span>(<span class="ty">int</span> <span class="va">speed</span>) {
+    <span class="fn">analogWrite</span>(<span class="va">PIN_MOTOR_A1</span>, <span class="va">speed</span>);
+    <span class="fn">digitalWrite</span>(<span class="va">PIN_MOTOR_A2</span>, LOW);
+    <span class="fn">analogWrite</span>(<span class="va">PIN_MOTOR_B1</span>, <span class="va">speed</span>);
+    <span class="fn">digitalWrite</span>(<span class="va">PIN_MOTOR_B2</span>, LOW);
+}
+
+<span class="ty">void</span> <span class="fn">motorStop</span>() {
+    <span class="fn">digitalWrite</span>(<span class="va">PIN_MOTOR_A1</span>, LOW);
+    <span class="fn">digitalWrite</span>(<span class="va">PIN_MOTOR_A2</span>, LOW);
+    <span class="fn">digitalWrite</span>(<span class="va">PIN_MOTOR_B1</span>, LOW);
+    <span class="fn">digitalWrite</span>(<span class="va">PIN_MOTOR_B2</span>, LOW);
+}
+
+<span class="cm">// Algoritmo de rastreamento por comparação de LDRs</span>
+<span class="ty">void</span> <span class="fn">trackSun</span>() {
+    <span class="ty">int</span> <span class="va">ldr_n</span> = <span class="fn">analogRead</span>(<span class="va">PIN_LDR_N</span>);
+    <span class="ty">int</span> <span class="va">ldr_s</span> = <span class="fn">analogRead</span>(<span class="va">PIN_LDR_S</span>);
+    <span class="ty">int</span> <span class="va">ldr_l</span> = <span class="fn">analogRead</span>(<span class="va">PIN_LDR_L</span>);
+    <span class="ty">int</span> <span class="va">ldr_o</span> = <span class="fn">analogRead</span>(<span class="va">PIN_LDR_O</span>);
+
+    <span class="ty">int</span> <span class="va">diff_vertical</span>   = <span class="va">ldr_n</span> - <span class="va">ldr_s</span>;
+    <span class="ty">int</span> <span class="va">diff_horizontal</span> = <span class="va">ldr_l</span> - <span class="va">ldr_o</span>;
+
+    <span class="cm">// Ajuste vertical (elevação)</span>
+    <span class="kw">if</span> (<span class="fn">abs</span>(<span class="va">diff_vertical</span>) &gt; <span class="va">LDR_THRESHOLD</span>) {
+        <span class="kw">if</span> (<span class="va">diff_vertical</span> &gt; <span class="nu">0</span>) {
+            <span class="fn">motorForward</span>(<span class="va">MOTOR_SPEED</span>);
+        } <span class="kw">else</span> {
+            <span class="fn">motorBackward</span>(<span class="va">MOTOR_SPEED</span>);
+        }
+        <span class="fn">delay</span>(<span class="nu">100</span>); <span class="cm">// Move por 100ms</span>
+        <span class="fn">motorStop</span>();
+    }
+
+    <span class="cm">// Log da diferença para diagnóstico</span>
+    Serial.<span class="fn">printf</span>(<span class="st">"LDR [N:%d S:%d L:%d O:%d] dV:%d dH:%d\n"</span>,
+                  <span class="va">ldr_n</span>, <span class="va">ldr_s</span>, <span class="va">ldr_l</span>, <span class="va">ldr_o</span>,
+                  <span class="va">diff_vertical</span>, <span class="va">diff_horizontal</span>);
+}
+
+<span class="cm">// ================================================================
+//  REGISTRO NO MICROSD — Formato CSV
+// ================================================================</span>
+<span class="ty">void</span> <span class="fn">initCSV</span>() {
+    <span class="kw">if</span> (!SD.<span class="fn">exists</span>(<span class="st">"/dados.csv"</span>)) {
+        File <span class="va">f</span> = SD.<span class="fn">open</span>(<span class="st">"/dados.csv"</span>, FILE_WRITE);
+        <span class="kw">if</span> (<span class="va">f</span>) {
+            <span class="va">f</span>.<span class="fn">println</span>(<span class="st">"timestamp_ms,tensao_V,corrente_A,potencia_W,temperatura_C,irradiancia_Wm2,eficiencia,energia_Wh"</span>);
+            <span class="va">f</span>.<span class="fn">close</span>();
+        }
+    }
+}
+
+<span class="ty">void</span> <span class="fn">logToSD</span>() {
+    <span class="kw">if</span> (!<span class="va">sdOk</span>) <span class="kw">return</span>;
+    File <span class="va">f</span> = SD.<span class="fn">open</span>(<span class="st">"/dados.csv"</span>, FILE_APPEND);
+    <span class="kw">if</span> (<span class="va">f</span>) {
+        <span class="va">f</span>.<span class="fn">printf</span>(<span class="st">"%lu,%.3f,%.4f,%.3f,%.2f,%.1f,%.4f,%.4f\n"</span>,
+                 <span class="fn">millis</span>(), <span class="va">voltage</span>, <span class="va">current</span>, <span class="va">power</span>,
+                 <span class="va">temperature</span>, <span class="va">irradiance</span>, <span class="va">efficiency</span>, <span class="va">energy_wh</span>);
+        <span class="va">f</span>.<span class="fn">close</span>();
+    }
+}
+
+<span class="cm">// ================================================================
+//  LOOP PRINCIPAL
+// ================================================================</span>
+<span class="ty">void</span> <span class="fn">loop</span>() {
+    <span class="ty">unsigned long</span> <span class="va">now</span> = <span class="fn">millis</span>();
+
+    <span class="cm">// ── Coleta de dados a cada SAMPLE_MS ──────────────────────</span>
+    <span class="kw">if</span> (<span class="va">now</span> - <span class="va">lastSample</span> &gt;= <span class="va">SAMPLE_MS</span>) {
+        <span class="ty">float</span> <span class="va">dt</span>  = (<span class="va">now</span> - <span class="va">lastSample</span>) / <span class="nu">1000.0</span>; <span class="cm">// Δt em segundos</span>
+        <span class="va">lastSample</span> = <span class="va">now</span>;
+
+        <span class="cm">// Leitura dos sensores</span>
+        <span class="va">voltage</span>     = <span class="fn">readVoltage</span>();
+        <span class="va">current</span>     = <span class="fn">readCurrent</span>();
+        <span class="va">temperature</span> = <span class="fn">readTemperature</span>();
+        <span class="va">power</span>       = <span class="va">voltage</span> * <span class="va">current</span>;
+
+        <span class="cm">// Cálculo de eficiência e irradiância</span>
+        <span class="fn">calculateEfficiency</span>(<span class="va">power</span>, <span class="va">temperature</span>);
+
+        <span class="cm">// Integração de energia: E += P × Δt / 3600 (para Wh)</span>
+        <span class="va">energy_wh</span> += <span class="va">power</span> * (<span class="va">dt</span> / <span class="nu">3600.0</span>);
+
+        <span class="cm">// Rastreamento solar</span>
+        <span class="fn">trackSun</span>();
+
+        <span class="cm">// Log na serial</span>
+        Serial.<span class="fn">printf</span>(<span class="st">"V=%.2fV I=%.3fA P=%.2fW T=%.1f°C G=%.0fW/m² η=%.1f%% E=%.3fWh\n"</span>,
+                      <span class="va">voltage</span>, <span class="va">current</span>, <span class="va">power</span>, <span class="va">temperature</span>,
+                      <span class="va">irradiance</span>, <span class="va">efficiency</span> * <span class="nu">100.0</span>, <span class="va">energy_wh</span>);
+    }
+
+    <span class="cm">// ── Registro no SD a cada LOG_MS ──────────────────────────</span>
+    <span class="kw">if</span> (<span class="va">now</span> - <span class="va">lastLog</span> &gt;= <span class="va">LOG_MS</span>) {
+        <span class="va">lastLog</span> = <span class="va">now</span>;
+        <span class="fn">logToSD</span>();
+    }
+}
+</pre>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom:1rem">
+                        <img src="midia/solar.png" alt="Solar Lab" style="filter:brightness(0) invert(1)">
+                        <span style="color:#fff">Solar<span style="color:var(--accent)">Lab</span></span>
+                    </div>
+                    <p>Sistema de rastreamento solar automatizado — IFSP Bauru.</p>
+                </div>
+                <div class="footer-section"><h4>Projeto</h4><ul><li><a href="index.html#projeto">Sobre</a></li><li><a href="componentes.html">Componentes</a></li><li><a href="manual.html">Manual de Ligações</a></li><li><a href="firmware.html">Firmware</a></li></ul></div>
+                <div class="footer-section"><h4>Documentação</h4><ul><li><a href="banco.html">Banco de Dados</a></li><li><a href="jogo.html">Como Jogar</a></li></ul></div>
+                <div class="footer-section"><h4>Instituição</h4><ul><li><a href="#">IFSP Bauru</a></li><li><a href="auth.html">Entrar</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 IFSP Campus Bauru. Todos os direitos reservados.</span>
+                <span>Projeto Integrador &mdash; Sistema de Rastreamento Solar Automatizado</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Lab — Sistema de Rastreamento Solar</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo">
+                    <img src="midia/solar.png" alt="Solar Lab">
+                    <span>Solar<span style="color:var(--primary)">Lab</span></span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer">
+        <p class="nav-drawer-header">Navegação</p>
+        <a href="index.html#projeto" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Projeto
+        </a>
+        <a href="index.html#objetivos" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3c.85 0 1.67.12 2.45.33"/></svg>Objetivos
+        </a>
+        <a href="index.html#metodologia" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Metodologia
+        </a>
+        <a href="componentes.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Componentes
+        </a>
+        <a href="banco.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>Banco de Dados
+        </a>
+        <a href="loja.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Loja
+        </a>
+        <a href="jogo.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01M17 12h.01M7 12h.01"/></svg>Jogo
+        </a>
+        <a href="manual.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Manual
+        </a>
+        <a href="firmware.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Firmware
+        </a>
+        <a href="auth.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Entrar
+        </a>
+        <div class="nav-drawer-footer">Solar Lab &copy; 2026 &middot; IFSP Bauru</div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="badge">&#9728; IFSP Bauru &mdash; Projeto Integrador</span>
+                    <h1>Sistema de Rastreamento <span>Solar</span> Automatizado</h1>
+                    <p>Um projeto inovador que combina engenharia mecânica, eletrônica e programação para otimizar a eficiência energética de placas fotovoltaicas através de rastreamento solar automático.</p>
+                    <div class="hero-buttons">
+                        <a href="#projeto" class="btn btn-primary">Saiba Mais</a>
+                        <a href="banco.html" class="btn btn-outline">Ver Documentação</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="midia/EstruturA.png" alt="Estrutura do Rastreador Solar">
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value">~18%</div>
+                    <p class="stat-label">Eficiência</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">25 anos</div>
+                    <p class="stat-label">Durabilidade</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">10W</div>
+                    <p class="stat-label">Potência Nominal</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">+30%</div>
+                    <p class="stat-label">Ganho Rastreador</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE O PROJETO -->
+    <section id="projeto" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Sobre o <span>Projeto</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Desenvolvido por alunos do Instituto Federal de Educação, Ciência e Tecnologia de São Paulo — Campus Bauru</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-text">
+                    <h3>Inovação em Energia Solar</h3>
+                    <p>O Brasil possui um grande potencial na área de energia solar, apresentando um alto índice de irradiação solar. Este projeto busca otimizar a captura dessa energia através de um sistema de rastreamento solar automatizado.</p>
+                    <p>A energia solar fotovoltaica é renovável, sustentável e apresenta vantagens econômicas significativas. Com uma eficiência aproximada de 18% e durabilidade estimada em 25 anos, os painéis solares representam uma solução viável para a construção de uma sociedade sustentável.</p>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <span class="feature-icon">⚡</span>
+                            <span>Energia renovável e sustentável</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">☀️</span>
+                            <span>Rastreamento automático do sol</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">📊</span>
+                            <span>Medição precisa de eficiência energética</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-image">
+                    <img src="midia/PlacaSolar.png" alt="Placa Solar Fotovoltaica">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OBJETIVOS -->
+    <section id="objetivos" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span>Objetivos</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Objetivo geral e específicos do projeto de rastreamento solar</p>
+            </div>
+
+
+            <div class="objective-box">
+                <div class="objective-number">1</div>
+                <div>
+                    <h3>Objetivo Geral</h3>
+                    <p>Construção de uma plataforma de acionamento eletro-mecânico do tipo A para rastreamento solar, medindo as propriedades físicas para medição e determinação da eficiência energética da placa fotovoltaica, através de uma programação em C++.</p>
+                </div>
+            </div>
+
+            <div class="objectives-grid">
+                <div class="card objective-card">
+                    <div class="card-number">1</div>
+                    <h4>Estrutura Conforme Normas</h4>
+                    <p>Construir uma estrutura tipo A com inclinação conforme NBR 16690-2019 e NBR 15569/2020</p>
+                </div>
+                <div class="card objective-card">
+                    <div class="card-number">2</div>
+                    <h4>Integração de Componentes</h4>
+                    <p>Fixar placa fotovoltaica Sinosola SA10-36P de 10W e motor de passo Nema 17 ao ESP-32</p>
+                </div>
+                <div class="card objective-card">
+                    <div class="card-number">3</div>
+                    <h4>Sistema de Rastreamento</h4>
+                    <p>Implementar sistema em T invertido com sensores LDR para detecção e alinhamento solar</p>
+                </div>
+                <div class="card objective-card">
+                    <div class="card-number">4</div>
+                    <h4>Medição de Radiação</h4>
+                    <p>Instalar sensor de radiação solar que acompanha o movimento da placa fotovoltaica</p>
+                </div>
+                <div class="card objective-card">
+                    <div class="card-number">5</div>
+                    <h4>Programação de Controle</h4>
+                    <p>Criar programação em C++ para controle e rastreamento solar através dos sensores</p>
+                </div>
+                <div class="card objective-card">
+                    <div class="card-number">6</div>
+                    <h4>Análise de Eficiência</h4>
+                    <p>Determinar eficiência energética através de equacionamento matemático preciso</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METODOLOGIA -->
+    <section id="metodologia" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span>Metodologia</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Abordagem técnica e componentes utilizados no projeto</p>
+            </div>
+
+            <div class="metod-layout">
+                <!-- CARROSSEL DE COMPONENTES -->
+                <div class="metod-carousel-wrap">
+                    <div class="comp-carousel">
+                        <div class="comp-track" id="compTrack">
+                            <div class="comp-slide">
+                                <img src="midia/EstruturA.png" alt="Estrutura Mecânica Tipo A">
+                                <div class="comp-caption">Estrutura Mecânica Tipo A</div>
+                            </div>
+                            <div class="comp-slide">
+                                <img src="midia/Nema17.png" alt="Motor de Passo Nema 17">
+                                <div class="comp-caption">Motor de Passo Nema 17</div>
+                            </div>
+                            <div class="comp-slide">
+                                <img src="midia/LDR.png" alt="Sensor LDR (Fotoresistor)">
+                                <div class="comp-caption">Sensor LDR (Fotoresistor)</div>
+                            </div>
+                            <div class="comp-slide">
+                                <img src="midia/esp32.png" alt="Microcontrolador ESP-32">
+                                <div class="comp-caption">Microcontrolador ESP-32</div>
+                            </div>
+                        </div>
+                        <button class="comp-btn comp-prev" id="compPrev" aria-label="Anterior">&#8249;</button>
+                        <button class="comp-btn comp-next" id="compNext" aria-label="Próximo">&#8250;</button>
+                        <div class="comp-dots" id="compDots">
+                            <span class="comp-dot active" data-i="0"></span>
+                            <span class="comp-dot" data-i="1"></span>
+                            <span class="comp-dot" data-i="2"></span>
+                            <span class="comp-dot" data-i="3"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LISTA CLICÁVEL -->
+                <div class="metod-list">
+                    <h3>Componentes Principais</h3>
+                    <ul class="comp-nav-list" id="compNavList">
+                        <li class="comp-nav-item active" data-slide="0">
+                            <span class="comp-nav-icon">🔩</span>
+                            <div>
+                                <strong>Estrutura Mecânica Tipo A</strong>
+                                <p>Perfis de aço metalon 20×20 mm com mancais de rolamento</p>
+                            </div>
+                        </li>
+                        <li class="comp-nav-item" data-slide="1">
+                            <span class="comp-nav-icon">⚙️</span>
+                            <div>
+                                <strong>Motor de Passo Nema 17</strong>
+                                <p>Rastreamento automático da placa fotovoltaica ao longo do dia</p>
+                            </div>
+                        </li>
+                        <li class="comp-nav-item" data-slide="2">
+                            <span class="comp-nav-icon">💡</span>
+                            <div>
+                                <strong>Sensor LDR (Fotoresistor)</strong>
+                                <p>Sistema em T invertido para detecção de alinhamento solar</p>
+                            </div>
+                        </li>
+                        <li class="comp-nav-item" data-slide="3">
+                            <span class="comp-nav-icon">🖥️</span>
+                            <div>
+                                <strong>Microcontrolador ESP-32</strong>
+                                <p>Controla motor, sensores e coleta dados de eficiência</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESPECIFICAÇÕES TÉCNICAS -->
+    <section id="componentes" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Especificações <span>Técnicas</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Detalhes dos componentes e medições do sistema</p>
+            </div>
+
+            <div class="specs-grid">
+                <div class="card spec-card">
+                    <h3>&#9728; Placa Fotovoltaica</h3>
+                    <ul>
+                        <li>Modelo: Sinosola SA10-36P</li>
+                        <li>Potência: 10W</li>
+                        <li>Eficiência: ~18%</li>
+                    </ul>
+                </div>
+                <div class="card spec-card">
+                    <h3>&#9881; Eletrônica de Controle</h3>
+                    <ul>
+                        <li>Microcontrolador: ESP-32</li>
+                        <li>Motor: Nema 17</li>
+                        <li>Sensores: LDR + Radiação</li>
+                    </ul>
+                </div>
+                <div class="card spec-card">
+                    <h3>&#128202; Medições</h3>
+                    <ul>
+                        <li>Tensão [V]</li>
+                        <li>Corrente [A]</li>
+                        <li>Radiação Solar [W/m²]</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <h3>Nomenclatura Técnica</h3>
+                <div class="table-scroll">
+                    <table class="technical-table">
+                        <thead>
+                            <tr>
+                                <th>Símbolo</th>
+                                <th>Descrição</th>
+                                <th>Unidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P<sub>elétrica</sub></td><td>Potência elétrica do coletor solar</td><td>[W]</td></tr>
+                            <tr><td>G</td><td>Radiação solar incidente</td><td>[W/m²]</td></tr>
+                            <tr><td>A</td><td>Área da superfície do coletor</td><td>[m²]</td></tr>
+                            <tr><td>V</td><td>Tensão elétrica</td><td>[V]</td></tr>
+                            <tr><td>I</td><td>Corrente elétrica</td><td>[A]</td></tr>
+                            <tr><td>&#951;</td><td>Eficiência elétrica do coletor</td><td>[Adimensional]</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTORES -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span>Autores</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Projeto desenvolvido por alunos do IFSP Campus Bauru</p>
+            </div>
+
+            <div class="authors-grid">
+                <div class="card author-card">
+                    <div class="author-avatar">G</div>
+                    <h3>Guilherme Albuquerque de Almeida</h3>
+                    <p class="author-role">Desenvolvedor</p>
+                </div>
+                <div class="card author-card">
+                    <div class="author-avatar"><img src="midia/jose_avatar.png" alt="José Eduardo"></div>
+                    <h3>José Eduardo Lucas Lazaro</h3>
+                    <p class="author-role">Desenvolvedor</p>
+                </div>
+                <div class="card author-card">
+                    <div class="author-avatar"><img src="midia/paulo_avatar.png" alt="Paulo Ricardo"></div>
+                    <h3>Paulo Ricardo Nakamura de Oliveira</h3>
+                    <p class="author-role">Desenvolvedor</p>
+                </div>
+                <div class="card author-card">
+                    <div class="author-avatar">R</div>
+                    <h3>Rodrigo Rufino</h3>
+                    <p class="author-role">Desenvolvedor</p>
+                </div>
+            </div>
+
+            <div class="advisors-box">
+                <h3>Orientadores</h3>
+                <p>Prof. Dr. Elson Avallone</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom:1rem">
+                        <img src="midia/solar.png" alt="Solar Lab" style="filter:brightness(0) invert(1)">
+                        <span style="color:#fff">Solar<span style="color:var(--accent)">Lab</span></span>
+                    </div>
+                    <p>Sistema de rastreamento solar automatizado para placa fotovoltaica — IFSP Bauru.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Projeto</h4>
+                    <ul>
+                        <li><a href="#projeto">Sobre</a></li>
+                        <li><a href="#objetivos">Objetivos</a></li>
+                        <li><a href="#metodologia">Metodologia</a></li>
+                        <li><a href="componentes.html">Componentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Documentação</h4>
+                    <ul>
+                        <li><a href="banco.html">Banco de Dados</a></li>
+                        <li><a href="manual.html">Manual de Ligações</a></li>
+                        <li><a href="firmware.html">Firmware ESP-32</a></li>
+                        <li><a href="jogo.html">Como Jogar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Instituição</h4>
+                    <ul>
+                        <li><a href="#">IFSP Bauru</a></li>
+                        <li><a href="#">Campus</a></li>
+                        <li><a href="auth.html">Entrar</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 IFSP Campus Bauru. Todos os direitos reservados.</span>
+                <span>Projeto Integrador &mdash; Sistema de Rastreamento Solar Automatizado</span>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+    /* ── LAYOUT METODOLOGIA ── */
+    .metod-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        align-items: start;
+    }
+    @media (max-width: 768px) {
+        .metod-layout { grid-template-columns: 1fr; }
+    }
+    .metod-carousel-wrap {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--light-bg);
+    }
+
+    /* ── CARROSSEL ── */
+    .comp-carousel {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        background: var(--light-bg);
+    }
+    .comp-track {
+        display: flex;
+        height: 100%;
+        transition: transform 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    .comp-slide {
+        position: relative;
+        min-width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem 1.5rem 3rem;
+        gap: .75rem;
+    }
+    .comp-slide img {
+        max-width: 100%;
+        max-height: calc(100% - 2.5rem);
+        object-fit: contain;
+        filter: drop-shadow(0 4px 16px rgba(26,58,82,.12));
+        transition: transform 0.3s;
+    }
+    .comp-slide img:hover { transform: scale(1.04); }
+    .comp-caption {
+        position: absolute;
+        bottom: 2.4rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(26,58,82,.85);
+        color: #fff;
+        font-size: .85rem;
+        font-weight: 700;
+        padding: .3rem 1.1rem;
+        border-radius: 20px;
+        white-space: nowrap;
+        backdrop-filter: blur(4px);
+        letter-spacing: .03em;
+    }
+    .comp-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 34px; height: 34px;
+        background: rgba(255,255,255,.92);
+        border: 1.5px solid var(--border);
+        border-radius: 50%;
+        font-size: 1.3rem;
+        cursor: pointer;
+        color: var(--secondary);
+        display: flex; align-items: center; justify-content: center;
+        transition: all 0.2s;
+        box-shadow: 0 2px 8px rgba(26,58,82,.13);
+        z-index: 10;
+        padding: 0;
+    }
+    .comp-btn:hover {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+        transform: translateY(-50%) scale(1.09);
+    }
+    .comp-prev { left: .6rem; }
+    .comp-next { right: .6rem; }
+    .comp-dots {
+        position: absolute;
+        bottom: .65rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: .35rem;
+        z-index: 10;
+    }
+    .comp-dot {
+        width: 7px; height: 7px;
+        border-radius: 50%;
+        background: rgba(26,58,82,.22);
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+        display: block;
+    }
+    .comp-dot.active {
+        background: var(--primary);
+        width: 20px;
+        border-radius: 4px;
+    }
+
+    /* ── LISTA CLICÁVEL DE COMPONENTES ── */
+    .metod-list h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+    }
+    .comp-nav-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: .45rem;
+    }
+    .comp-nav-item {
+        display: flex;
+        align-items: flex-start;
+        gap: .75rem;
+        padding: .65rem .85rem;
+        border-radius: var(--radius-md, 10px);
+        border: 1.5px solid transparent;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: transparent;
+    }
+    .comp-nav-item:hover {
+        background: rgba(var(--primary-rgb, 255,165,0), .07);
+        border-color: var(--border);
+    }
+    .comp-nav-item.active {
+        background: rgba(var(--primary-rgb, 255,165,0), .12);
+        border-color: var(--primary);
+    }
+    .comp-nav-icon {
+        font-size: 1.2rem;
+        flex-shrink: 0;
+        margin-top: .05rem;
+    }
+    .comp-nav-item strong {
+        display: block;
+        font-size: .88rem;
+        font-weight: 700;
+        color: var(--secondary);
+        line-height: 1.3;
+    }
+    .comp-nav-item p {
+        font-size: .78rem;
+        color: var(--text-muted, #6b7a8d);
+        margin: .15rem 0 0;
+        line-height: 1.4;
+    }
+    .comp-nav-item.active strong { color: var(--primary); }
+    </style>
+    <script src="js/nav.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+    // ── Carrossel de Componentes ──────────────────────────────
+    (function() {
+        var track    = document.getElementById('compTrack');
+        var dots     = document.querySelectorAll('.comp-dot');
+        var navItems = document.querySelectorAll('.comp-nav-item');
+        var total    = 4;
+        var cur      = 0;
+        var timer;
+
+        function goTo(n) {
+            cur = (n + total) % total;
+            track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+            dots.forEach(function(d) { d.classList.remove('active'); });
+            navItems.forEach(function(li) { li.classList.remove('active'); });
+            if (dots[cur]) dots[cur].classList.add('active');
+            if (navItems[cur]) {
+                navItems[cur].classList.add('active');
+}
+        }
+
+        function next() { goTo(cur + 1); }
+        function prev() { goTo(cur - 1); }
+
+        function startAuto() { timer = setInterval(next, 2500); }
+        function stopAuto()  { clearInterval(timer); }
+
+        document.getElementById('compNext').addEventListener('click', function() { stopAuto(); next(); startAuto(); });
+        document.getElementById('compPrev').addEventListener('click', function() { stopAuto(); prev(); startAuto(); });
+
+        dots.forEach(function(d) {
+            d.addEventListener('click', function() {
+                stopAuto();
+                goTo(parseInt(this.getAttribute('data-i')));
+                startAuto();
+            });
+        });
+
+        navItems.forEach(function(li) {
+            li.addEventListener('click', function() {
+                stopAuto();
+                goTo(parseInt(this.getAttribute('data-slide')));
+                startAuto();
+            });
+        });
+
+        // Swipe touch support
+        var startX = 0;
+        track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; }, { passive: true });
+        track.addEventListener('touchend', function(e) {
+            var diff = startX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 40) { stopAuto(); diff > 0 ? next() : prev(); startAuto(); }
+        }, { passive: true });
+
+        startAuto();
+    })();
+    </script>
+</body>
+</html>

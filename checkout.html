@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout &mdash; Solar Lab</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body,h1,h2,h3,h4,h5,h6,button,input,select,textarea {
+            font-family: 'Times New Roman', Times, serif !important;
+        }
+
+        /* ── Hero ─────────────────────────────────────────────── */
+        .hero-checkout {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            padding: 2.5rem 0 2rem;
+            text-align: center;
+        }
+        .hero-checkout h1 { color: var(--white); font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: .4rem; }
+        .hero-checkout p  { color: rgba(255,255,255,.8); margin: 0; }
+
+        /* ── Steps ────────────────────────────────────────────── */
+        .checkout-steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+            padding: 1.5rem 0 0;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .82rem;
+            font-weight: 700;
+            color: rgba(255,255,255,.45);
+        }
+        .step.active { color: var(--accent); }
+        .step.done   { color: rgba(255,255,255,.7); }
+        .step-num {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            border: 2px solid currentColor;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .75rem;
+        }
+        .step.active .step-num { background: var(--accent); color: var(--secondary); border-color: var(--accent); }
+        .step-sep { width: 36px; height: 2px; background: rgba(255,255,255,.2); margin: 0 .25rem; }
+
+        /* ── Layout principal ─────────────────────────────────── */
+        .checkout-section { padding: var(--spacing-xl) 0; background: var(--light-bg); min-height: calc(100vh - 70px); }
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        /* ── Card branco ──────────────────────────────────────── */
+        .checkout-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+        .checkout-card-header {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            padding: 1.25rem 1.75rem;
+            color: var(--white);
+        }
+        .checkout-card-header h3 { color: var(--white); margin: 0; font-size: 1rem; }
+        .checkout-card-body { padding: 1.75rem; }
+
+        /* ── Abas de pagamento ────────────────────────────────── */
+        .payment-tabs {
+            display: flex;
+            gap: .5rem;
+            margin-bottom: 1.75rem;
+            background: var(--light-bg);
+            padding: .4rem;
+            border-radius: var(--radius);
+        }
+        .pay-tab {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .35rem;
+            padding: .75rem .5rem;
+            border-radius: var(--radius-sm);
+            border: 2px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: .78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .pay-tab svg { width: 22px; height: 22px; }
+        .pay-tab:hover { background: var(--white); color: var(--text); }
+        .pay-tab.active {
+            background: var(--white);
+            color: var(--primary);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ── Painel de pagamento ──────────────────────────────── */
+        .pay-panel { display: none; }
+        .pay-panel.active { display: block; }
+
+        /* ── Formulário cartão ────────────────────────────────── */
+        .form-group { margin-bottom: 1.1rem; }
+        .form-group label {
+            display: block;
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: .4rem;
+            letter-spacing: .3px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: .75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: .9rem;
+            color: var(--text);
+            background: var(--white);
+            transition: var(--transition);
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255,149,0,.12);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+        /* Cartão visual */
+        .card-visual {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 60%, var(--primary-dark) 100%);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            min-height: 140px;
+        }
+        .card-visual::before {
+            content: '';
+            position: absolute;
+            top: -30px; right: -30px;
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.06);
+        }
+        .card-visual::after {
+            content: '';
+            position: absolute;
+            bottom: -40px; right: 40px;
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: rgba(255,149,0,.12);
+        }
+        .card-chip {
+            width: 38px; height: 28px;
+            background: linear-gradient(135deg, var(--accent), #c8960a);
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        .card-number-display {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            margin-bottom: .75rem;
+            font-family: 'Courier New', monospace;
+        }
+        .card-info-row { display: flex; justify-content: space-between; align-items: flex-end; }
+        .card-info-label { font-size: .65rem; opacity: .65; margin-bottom: .15rem; text-transform: uppercase; letter-spacing: .5px; }
+        .card-info-value { font-size: .88rem; font-weight: 600; }
+        .card-flag { position: absolute; top: 1.25rem; right: 1.5rem; font-size: 1.8rem; }
+
+        /* Bandeiras */
+        .card-flags {
+            display: flex; gap: .5rem; margin-bottom: 1.25rem;
+        }
+        .flag-badge {
+            padding: .3rem .6rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .flag-badge:hover, .flag-badge.active { border-color: var(--primary); color: var(--primary); }
+
+        /* Parcelas */
+        .installment-info {
+            background: var(--primary-light);
+            border-left: 3px solid var(--primary);
+            border-radius: var(--radius-sm);
+            padding: .75rem 1rem;
+            font-size: .82rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.25rem;
+        }
+
+        /* ── PIX ──────────────────────────────────────────────── */
+        .pix-container { text-align: center; }
+        .pix-logo-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .75rem;
+            margin-bottom: 1.25rem;
+        }
+        .pix-logo-row img { height: 36px; }
+        .pix-logo-row span { font-size: 1.25rem; font-weight: 800; color: #32BCAD; }
+
+        .pix-qr-wrapper {
+            display: inline-block;
+            padding: 1rem;
+            background: var(--white);
+            border: 3px solid #32BCAD;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 24px rgba(50,188,173,.18);
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+        .pix-qr-wrapper img {
+            display: block;
+            width: 200px;
+            height: 200px;
+            border-radius: var(--radius-sm);
+        }
+        .pix-qr-badge {
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #32BCAD;
+            color: white;
+            font-size: .65rem;
+            font-weight: 700;
+            padding: .2rem .75rem;
+            border-radius: 20px;
+            white-space: nowrap;
+            letter-spacing: .5px;
+        }
+
+        .pix-key-box {
+            background: var(--light-bg);
+            border: 2px dashed #32BCAD;
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .pix-key-box:hover { background: rgba(50,188,173,.07); }
+        .pix-key-label { font-size: .7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; text-align: left; }
+        .pix-key-value { font-size: .9rem; font-weight: 700; color: var(--text); text-align: left; }
+        .pix-copy-btn {
+            margin-left: auto;
+            background: #32BCAD;
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: .4rem .85rem;
+            font-size: .78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Times New Roman', Times, serif;
+            white-space: nowrap;
+        }
+        .pix-copy-btn:hover { background: #26a396; }
+        .pix-copy-btn.copied { background: var(--success); }
+
+        .pix-steps {
+            background: var(--light-bg);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            text-align: left;
+            margin-top: 1rem;
+        }
+        .pix-steps h4 { font-size: .82rem; font-weight: 800; color: var(--text); margin-bottom: .65rem; }
+        .pix-step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: .6rem;
+            margin-bottom: .5rem;
+            font-size: .8rem;
+            color: var(--text-light);
+        }
+        .pix-step-num {
+            min-width: 20px; height: 20px;
+            background: #32BCAD;
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .65rem;
+            font-weight: 800;
+        }
+        .pix-timer {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: rgba(255,149,0,.1);
+            color: var(--primary-dark);
+            border-radius: 20px;
+            padding: .35rem .9rem;
+            font-size: .8rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+        .pix-timer svg { width: 14px; height: 14px; }
+
+        /* ── Boleto ───────────────────────────────────────────── */
+        .boleto-container {}
+        .boleto-header-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--light-bg);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        .boleto-icon { font-size: 2rem; }
+        .boleto-header-info h4 { font-size: .95rem; font-weight: 800; color: var(--text); margin-bottom: .2rem; }
+        .boleto-header-info p { font-size: .8rem; color: var(--text-muted); margin: 0; }
+
+        .boleto-doc {
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+            font-family: 'Courier New', monospace;
+        }
+        .boleto-doc-header {
+            background: var(--secondary);
+            color: white;
+            padding: .75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .boleto-doc-header .bank-name { font-size: .85rem; font-weight: 700; letter-spacing: 1px; }
+        .boleto-doc-header .bank-code { font-size: 1rem; font-weight: 800; color: var(--accent); letter-spacing: 2px; }
+        .boleto-doc-body { padding: 1.25rem; background: white; }
+
+        .boleto-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: .75rem 1rem;
+            margin-bottom: 1rem;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .boleto-field label {
+            display: block;
+            font-size: .65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: var(--text-muted);
+            margin-bottom: .15rem;
+        }
+        .boleto-field span {
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .boleto-barcode-section {
+            border-top: 1px dashed var(--border);
+            padding-top: 1rem;
+            text-align: center;
+        }
+        .boleto-barcode-section p {
+            font-size: .65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: .5rem;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        /* Código de barras SVG gerado por CSS */
+        .barcode-svg {
+            width: 100%;
+            max-width: 480px;
+            height: 64px;
+            margin: 0 auto .5rem;
+            display: block;
+        }
+
+        .boleto-linha-digitavel {
+            background: var(--light-bg);
+            border-radius: var(--radius-sm);
+            padding: .6rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            margin: .75rem 0 1rem;
+            cursor: pointer;
+        }
+        .boleto-linha-digitavel code {
+            font-size: .78rem;
+            color: var(--secondary);
+            font-weight: 700;
+            letter-spacing: .5px;
+            font-family: 'Courier New', monospace;
+            flex: 1;
+            word-break: break-all;
+        }
+        .boleto-copy-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: .4rem .85rem;
+            font-size: .75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Times New Roman', Times, serif;
+            white-space: nowrap;
+        }
+        .boleto-copy-btn:hover { background: var(--secondary-light); }
+        .boleto-copy-btn.copied { background: var(--success); }
+
+        .boleto-prazo {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            background: rgba(231,76,60,.07);
+            border-left: 3px solid var(--danger);
+            border-radius: var(--radius-sm);
+            padding: .65rem 1rem;
+            font-size: .8rem;
+            color: var(--danger);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .boleto-actions { display: flex; gap: .75rem; }
+        .btn-boleto-download {
+            flex: 1;
+            padding: .8rem 1rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: .88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .btn-boleto-download:hover { background: var(--secondary-light); transform: translateY(-1px); }
+        .btn-boleto-email {
+            flex: 1;
+            padding: .8rem 1rem;
+            background: var(--light-bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: .88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .btn-boleto-email:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* ── Resumo do pedido (lateral) ───────────────────────── */
+        .order-summary-checkout {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            position: sticky;
+            top: 85px;
+        }
+        .osc-header {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            padding: 1.25rem 1.5rem;
+        }
+        .osc-header h3 { color: var(--white); margin: 0; font-size: 1rem; }
+        .osc-body { padding: 1.25rem 1.5rem; }
+        .osc-items { margin-bottom: 1rem; }
+        .osc-item {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .6rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .osc-item:last-child { border-bottom: none; }
+        .osc-item-img {
+            width: 44px; height: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--light-bg);
+            object-fit: contain;
+            padding: .3rem;
+            flex-shrink: 0;
+        }
+        .osc-item-name { font-size: .82rem; font-weight: 700; color: var(--text); margin-bottom: .1rem; }
+        .osc-item-qty  { font-size: .75rem; color: var(--text-muted); }
+        .osc-item-price { margin-left: auto; font-size: .88rem; font-weight: 800; color: var(--primary); }
+        .osc-divider { height: 1px; background: var(--border); margin: .75rem 0; }
+        .osc-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: .85rem;
+            color: var(--text-light);
+            margin-bottom: .5rem;
+        }
+        .osc-row.total {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text);
+            border-top: 2px solid var(--border);
+            padding-top: .75rem;
+            margin-top: .25rem;
+        }
+        .osc-row.total span:last-child { color: var(--primary); font-size: 1.1rem; }
+        .osc-security {
+            background: var(--light-bg);
+            border-radius: var(--radius-sm);
+            padding: .75rem 1rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-size: .75rem;
+            color: var(--text-muted);
+        }
+        .osc-security svg { width: 16px; height: 16px; color: var(--success); flex-shrink: 0; }
+
+        /* Botão finalizar */
+        .btn-finalizar {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: .95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+            font-family: 'Times New Roman', Times, serif;
+            letter-spacing: .3px;
+        }
+        .btn-finalizar:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-primary);
+        }
+
+        /* ── Endereço ─────────────────────────────────────────── */
+        .section-label {
+            font-size: .7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            padding-bottom: .5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ── Modal confirmação ────────────────────────────────── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26,58,82,.6);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .35s;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-box {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem 2rem;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transform: scale(.92) translateY(20px);
+            transition: transform .35s cubic-bezier(.4,0,.2,1);
+        }
+        .modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
+        .modal-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+        .modal-box h2 { font-size: 1.5rem; color: var(--text); margin-bottom: .5rem; }
+        .modal-box p  { color: var(--text-light); margin-bottom: 1.5rem; }
+        .modal-box .btn-primary { width: 100%; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Responsivo ───────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .checkout-grid { grid-template-columns: 1fr; }
+            .order-summary-checkout { position: static; }
+            .form-row, .form-row-3 { grid-template-columns: 1fr; }
+            .boleto-info-grid { grid-template-columns: 1fr 1fr; }
+            .boleto-actions { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .payment-tabs { flex-wrap: wrap; }
+            .pay-tab { flex: 1 1 calc(33% - .5rem); min-width: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar"><div class="container"><div class="navbar-content">
+        <a href="index.html" class="logo">
+            <img src="midia/solar.png" alt="Solar Lab">
+            <span>Solar<span style="color:var(--primary)">Lab</span></span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </div></div></nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer">
+        <p class="nav-drawer-header">Navegação</p>
+        <a href="index.html#projeto" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Projeto</a>
+        <a href="index.html#objetivos" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3"/></svg>Objetivos</a>
+        <a href="index.html#metodologia" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Metodologia</a>
+        <a href="componentes.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Componentes</a>
+        <a href="banco.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>Banco de Dados</a>
+        <a href="loja.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Loja</a>
+        <a href="jogo.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01M17 12h.01M7 12h.01"/></svg>Jogo</a>
+        <a href="manual.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Manual</a>
+        <a href="firmware.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Firmware</a>
+        <a href="auth.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Entrar</a>
+        <div class="nav-drawer-footer">Solar Lab &copy; 2026 &middot; IFSP Bauru</div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-checkout">
+        <div class="container">
+            <h1>&#128274; Finalizar Pedido</h1>
+            <p>Seus dados estão protegidos com criptografia SSL</p>
+            <div class="checkout-steps">
+                <div class="step done">
+                    <div class="step-num">&#10003;</div>
+                    <span>Carrinho</span>
+                </div>
+                <div class="step-sep"></div>
+                <div class="step active">
+                    <div class="step-num">2</div>
+                    <span>Pagamento</span>
+                </div>
+                <div class="step-sep"></div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <span>Confirmação</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-grid">
+
+                <!-- COLUNA PRINCIPAL -->
+                <div>
+                    <!-- Dados pessoais -->
+                    <div class="checkout-card" style="margin-bottom:1.5rem">
+                        <div class="checkout-card-header">
+                            <h3>&#128100; Dados Pessoais</h3>
+                        </div>
+                        <div class="checkout-card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nome completo</label>
+                                    <input type="text" id="nomeCompleto" placeholder="Seu nome completo" autocomplete="name">
+                                </div>
+                                <div class="form-group">
+                                    <label>CPF</label>
+                                    <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" oninput="formatarCPF(this)" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>E-mail</label>
+                                    <input type="email" id="email" placeholder="seu@email.com" autocomplete="email">
+                                </div>
+                                <div class="form-group">
+                                    <label>Telefone / WhatsApp</label>
+                                    <input type="text" id="telefone" placeholder="(11) 90000-0000" maxlength="15" oninput="formatarTel(this)" autocomplete="tel">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Endereço de entrega -->
+                    <div class="checkout-card" style="margin-bottom:1.5rem">
+                        <div class="checkout-card-header">
+                            <h3>&#128205; Endereço de Entrega</h3>
+                        </div>
+                        <div class="checkout-card-body">
+                            <div class="form-row" style="align-items:flex-end">
+                                <div class="form-group" style="margin-bottom:0">
+                                    <label>CEP</label>
+                                    <div style="display:flex;gap:.5rem;align-items:center">
+                                        <input type="text" id="cep" placeholder="00000-000" maxlength="9"
+                                            oninput="formatarCEP(this)" style="flex:1">
+                                        <span id="cepSpinner" style="display:none;font-size:1.1rem;animation:spin 1s linear infinite">⏳</span>
+                                        <span id="cepOk" style="display:none;color:var(--success);font-size:1.1rem">✓</span>
+                                        <span id="cepErr" style="display:none;color:var(--danger);font-size:.8rem">CEP não encontrado</span>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0">
+                                    <label>Estado</label>
+                                    <input type="text" id="estado" placeholder="SP" maxlength="2" style="text-transform:uppercase">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-top:1rem">
+                                <label>Logradouro</label>
+                                <input type="text" id="endereco" placeholder="Rua, Avenida...">
+                            </div>
+                            <div class="form-row-3">
+                                <div class="form-group">
+                                    <label>Número</label>
+                                    <input type="text" id="numero" placeholder="123">
+                                </div>
+                                <div class="form-group" style="grid-column: span 2">
+                                    <label>Complemento</label>
+                                    <input type="text" id="complemento" placeholder="Apto, Bloco...">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Bairro</label>
+                                    <input type="text" id="bairro" placeholder="Centro">
+                                </div>
+                                <div class="form-group">
+                                    <label>Cidade</label>
+                                    <input type="text" id="cidade" placeholder="Bauru">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagamento -->
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <h3>&#128179; Forma de Pagamento</h3>
+                        </div>
+                        <div class="checkout-card-body">
+
+                            <!-- Abas -->
+                            <div class="payment-tabs">
+                                <button class="pay-tab" onclick="setTab('cartao')" id="tab-cartao">
+                                    <img src="midia/cartao.png" alt="Cartao" style="width:32px;height:32px;object-fit:contain;display:block;">
+                                    Cartão
+                                </button>
+                                <button class="pay-tab" onclick="setTab('pix')" id="tab-pix">
+                                    <img src="midia/Pix.png" alt="PIX" style="width:32px;height:32px;object-fit:contain;display:block;">
+                                    PIX
+                                </button>
+                                <button class="pay-tab" onclick="setTab('boleto')" id="tab-boleto">
+                                    <img src="midia/boleto.png" alt="Boleto" style="width:32px;height:32px;object-fit:contain;display:block;">
+                                    Boleto
+                                </button>
+                            </div>
+
+                            <!-- ═══ CARTÃO ═══ -->
+                            <div class="pay-panel active" id="panel-cartao">
+                                <!-- Visual do cartão -->
+                                <div class="card-visual" id="cardVisual">
+                                    <div class="card-flag" id="cardFlag">&#128179;</div>
+                                    <div class="card-chip"></div>
+                                    <div class="card-number-display" id="cardNumberDisplay">
+                                        •••• &nbsp;•••• &nbsp;•••• &nbsp;••••
+                                    </div>
+                                    <div class="card-info-row">
+                                        <div>
+                                            <div class="card-info-label">Titular</div>
+                                            <div class="card-info-value" id="cardNameDisplay">SEU NOME</div>
+                                        </div>
+                                        <div>
+                                            <div class="card-info-label">Validade</div>
+                                            <div class="card-info-value" id="cardExpDisplay">MM/AA</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bandeiras -->
+                                <div class="card-flags">
+                                    <span class="flag-badge active" onclick="selectFlag(this,'VISA','💳')">VISA</span>
+                                    <span class="flag-badge" onclick="selectFlag(this,'MASTER','💳')">MASTER</span>
+                                    <span class="flag-badge" onclick="selectFlag(this,'ELO','💳')">ELO</span>
+                                    <span class="flag-badge" onclick="selectFlag(this,'AMEX','💳')">AMEX</span>
+                                </div>
+
+                                <div class="section-label">Dados do cartão</div>
+
+                                <div class="form-group">
+                                    <label>Número do Cartão</label>
+                                    <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19"
+                                        oninput="formatarCartao(this)" autocomplete="cc-number">
+                                </div>
+                                <div class="form-group">
+                                    <label>Nome do Titular</label>
+                                    <input type="text" id="cardName" placeholder="Como está no cartão"
+                                        oninput="document.getElementById('cardNameDisplay').textContent = this.value.toUpperCase() || 'SEU NOME'"
+                                        autocomplete="cc-name">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Validade</label>
+                                        <input type="text" id="cardExp" placeholder="MM/AA" maxlength="5"
+                                            oninput="formatarExp(this)" autocomplete="cc-exp">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>CVV</label>
+                                        <input type="text" id="cardCvv" placeholder="•••" maxlength="4" autocomplete="cc-csc">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Parcelamento</label>
+                                    <select id="parcelas" onchange="atualizarParcelas()">
+                                        <option value="1">1x sem juros</option>
+                                        <option value="2">2x sem juros</option>
+                                        <option value="3">3x sem juros</option>
+                                        <option value="6">6x com juros (1,99%)</option>
+                                        <option value="12">12x com juros (2,49%)</option>
+                                    </select>
+                                </div>
+                                <div class="installment-info" id="parcelasInfo">
+                                    Pagamento em <strong>1x</strong> de <strong id="valorParcela">R$ 0,00</strong> sem juros.
+                                </div>
+                            </div>
+
+                            <!-- ═══ PIX ═══ -->
+                            <div class="pay-panel" id="panel-pix">
+                                <div class="pix-container">
+                                    <div class="pix-logo-row">
+                                        <img src="midia/Pix.png" alt="PIX" onerror="this.style.display='none'">
+                                        <span>Pagar com PIX</span>
+                                    </div>
+
+                                    <div class="pix-timer">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                                        </svg>
+                                        <span>Expira em: <strong id="pixTimer">30:00</strong></span>
+                                    </div>
+
+                                    <!-- QR Code real via API qrserver.com -->
+                                    <div class="pix-qr-wrapper">
+                                        <img
+                                            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=solarlab%40ifsp.gov.br&bgcolor=ffffff&color=1A3A52&margin=10"
+                                            alt="QR Code PIX — solarlab@ifsp.gov.br"
+                                            width="200" height="200"
+                                        >
+                                        <div class="pix-qr-badge">&#128247; Aponte a câmera</div>
+                                    </div>
+
+                                    <!-- Chave PIX copiável -->
+                                    <div class="pix-key-box" onclick="copiarPix()">
+                                        <div>
+                                            <div class="pix-key-label">Chave PIX (e-mail)</div>
+                                            <div class="pix-key-value">solarlab@ifsp.gov.br</div>
+                                        </div>
+                                        <button class="pix-copy-btn" id="pixCopyBtn">Copiar</button>
+                                    </div>
+
+                                    <!-- Passos -->
+                                    <div class="pix-steps">
+                                        <h4>&#128241; Como pagar com PIX:</h4>
+                                        <div class="pix-step-item"><div class="pix-step-num">1</div><span>Abra o app do seu banco e acesse a área PIX</span></div>
+                                        <div class="pix-step-item"><div class="pix-step-num">2</div><span>Escaneie o QR Code ou copie a chave acima</span></div>
+                                        <div class="pix-step-item"><div class="pix-step-num">3</div><span>Confirme o valor e finalize o pagamento</span></div>
+                                        <div class="pix-step-item"><div class="pix-step-num">4</div><span>A confirmação chega em até 1 minuto</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ═══ BOLETO ═══ -->
+                            <div class="pay-panel" id="panel-boleto">
+                                <div class="boleto-container">
+
+                                    <div class="boleto-header-info">
+                                        <div class="boleto-icon">&#128196;</div>
+                                        <div>
+                                            <h4>Boleto Bancário</h4>
+                                            <p>Vencimento em 3 dias úteis &bull; Pague em qualquer banco ou lotérica</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Documento boleto -->
+                                    <div class="boleto-doc">
+                                        <div class="boleto-doc-header">
+                                            <span class="bank-name">&#127982; SOLAR LAB / IFSP BAURU</span>
+                                            <span class="bank-code">341-7</span>
+                                        </div>
+                                        <div class="boleto-doc-body">
+                                            <div class="boleto-info-grid">
+                                                <div class="boleto-field">
+                                                    <label>Beneficiário</label>
+                                                    <span>Solar Lab &mdash; IFSP</span>
+                                                </div>
+                                                <div class="boleto-field">
+                                                    <label>CNPJ</label>
+                                                    <span>33.654.831/0001-36</span>
+                                                </div>
+                                                <div class="boleto-field">
+                                                    <label>Vencimento</label>
+                                                    <span id="boletoDueDate">—</span>
+                                                </div>
+                                                <div class="boleto-field">
+                                                    <label>Nº do Documento</label>
+                                                    <span id="boletoNumDoc">—</span>
+                                                </div>
+                                                <div class="boleto-field">
+                                                    <label>Agência / Cód.</label>
+                                                    <span>1234 / 56789-0</span>
+                                                </div>
+                                                <div class="boleto-field">
+                                                    <label>Valor</label>
+                                                    <span id="boletoValor" style="color:var(--primary);font-size:1rem">R$ —</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- Código de barras SVG -->
+                                            <div class="boleto-barcode-section">
+                                                <p>Código de Barras</p>
+                                                <svg class="barcode-svg" id="barcodeSvg" viewBox="0 0 480 64" xmlns="http://www.w3.org/2000/svg">
+                                                    <!-- Gerado via JS no init -->
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Prazo -->
+                                    <div class="boleto-prazo">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0">
+                                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                                        </svg>
+                                        Após o vencimento, o boleto não poderá ser pago. Um novo boleto deverá ser gerado.
+                                    </div>
+
+                                    <!-- Linha digitável -->
+                                    <div class="boleto-linha-digitavel" onclick="copiarBoleto()">
+                                        <code id="boletoLinha">34191.75301 14789.061707 17937.100000 1 00000000000000</code>
+                                        <button class="boleto-copy-btn" id="boletoCopyBtn">Copiar</button>
+                                    </div>
+
+                                    <!-- Ações -->
+                                    <div class="boleto-actions">
+                                        <button class="btn-boleto-download" onclick="simularDownload()">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px">
+                                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                                <polyline points="7 10 12 15 17 10"/>
+                                                <line x1="12" y1="15" x2="12" y2="3"/>
+                                            </svg>
+                                            Baixar PDF
+                                        </button>
+                                        <button class="btn-boleto-email" onclick="simularEmail()">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px">
+                                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                                <polyline points="22,6 12,13 2,6"/>
+                                            </svg>
+                                            Enviar por e-mail
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RESUMO LATERAL -->
+                <div class="order-summary-checkout">
+                    <div class="osc-header">
+                        <h3>&#128203; Resumo do Pedido</h3>
+                    </div>
+                    <div class="osc-body">
+                        <div class="osc-items" id="oscItems">
+                            <div style="text-align:center;color:var(--text-muted);font-size:.85rem;padding:1rem 0">
+                                Nenhum item no carrinho
+                            </div>
+                        </div>
+                        <div class="osc-divider"></div>
+                        <div class="osc-row"><span>Subtotal</span><span id="oscSubtotal">R$ 0,00</span></div>
+                        <div class="osc-row"><span>Frete</span><span id="oscFrete" style="color:var(--success)">—</span></div>
+                        <div class="osc-row"><span>Desconto</span><span id="oscDesconto">R$ 0,00</span></div>
+                        <div class="osc-row total"><span>Total</span><span id="oscTotal">R$ 0,00</span></div>
+
+                        <div class="osc-security">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="M9 12l2 2 4-4"/>
+                            </svg>
+                            <span>Compra 100% segura &bull; Dados criptografados com SSL 256-bit</span>
+                        </div>
+
+                        <button class="btn-finalizar" onclick="finalizarCompra()">
+                            Confirmar Pedido &#8594;
+                        </button>
+                        <a href="carrinho.html" style="display:block;text-align:center;margin-top:.75rem;font-size:.82rem;color:var(--text-muted)">
+                            &#8592; Voltar ao carrinho
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer"><div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo" style="margin-bottom:1rem">
+                    <img src="midia/solar.png" alt="" style="filter:brightness(0) invert(1)">
+                    <span style="color:#fff">Solar<span style="color:var(--accent)">Lab</span></span>
+                </div>
+                <p>Sistema de rastreamento solar automatizado &mdash; IFSP Bauru.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><img src="midia/Linkedin.png" alt="LinkedIn"></a>
+                    <a href="#" class="social-icon"><img src="midia/X.png" alt="X"></a>
+                </div>
+            </div>
+            <div class="footer-section"><h4>Projeto</h4><ul><li><a href="index.html#projeto">Sobre</a></li><li><a href="componentes.html">Componentes</a></li><li><a href="banco.html">Banco de Dados</a></li></ul></div>
+            <div class="footer-section"><h4>Loja</h4><ul><li><a href="loja.html">Produtos</a></li><li><a href="carrinho.html">Carrinho</a></li><li><a href="#">Pedidos</a></li></ul></div>
+            <div class="footer-section"><h4>Instituição</h4><ul><li><a href="#">IFSP Bauru</a></li><li><a href="auth.html">Entrar</a></li><li><a href="#">Contato</a></li></ul></div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 IFSP Campus Bauru. Todos os direitos reservados.</span>
+            <span>Projeto Integrador &mdash; Sistema de Rastreamento Solar</span>
+        </div>
+    </div></footer>
+
+    <!-- MODAL CONFIRMAÇÃO -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <div class="modal-icon" id="modalIcon">&#127881;</div>
+            <h2 id="modalTitle">Pedido Confirmado!</h2>
+            <p id="modalMsg">Seu pagamento foi processado com sucesso. Você receberá um e-mail com os detalhes do pedido.</p>
+            <a href="loja.html" class="btn btn-primary">&#8594; Continuar Comprando</a>
+        </div>
+    </div>
+
+    <script src="js/nav.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+    // ─── Dados do carrinho ─────────────────────────────────────────────────
+    const carrinho  = JSON.parse(localStorage.getItem('solarlab_cart') || '[]');
+    const descSalvo = parseFloat(sessionStorage.getItem('solarlab_desconto') || '0');
+    const freteSalvo = parseFloat(sessionStorage.getItem('solarlab_frete') || '0');
+
+    function fmt(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
+
+    // ─── Popula resumo lateral ─────────────────────────────────────────────
+    function popularResumo() {
+        const container = document.getElementById('oscItems');
+        if (carrinho.length === 0) return;
+
+        container.innerHTML = carrinho.map(p => `
+            <div class="osc-item">
+                <img class="osc-item-img" src="${p.imagem}" alt="${p.nome}"
+                    onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'44\' height=\'44\'><rect width=\'44\' height=\'44\' fill=\'%23F0F4F8\'/><text x=\'50%25\' y=\'55%25\' text-anchor=\'middle\' dominant-baseline=\'middle\' font-size=\'20\'>📦</text></svg>'">
+                <div style="flex:1">
+                    <div class="osc-item-name">${p.nome}</div>
+                    <div class="osc-item-qty">Qtd: ${p.quantidade}</div>
+                </div>
+                <span class="osc-item-price">${fmt(p.preco * p.quantidade)}</span>
+            </div>`).join('');
+
+        const sub   = carrinho.reduce((s, p) => s + p.preco * p.quantidade, 0);
+        const frete = freteSalvo > 0 ? Math.max(0, freteSalvo) : 0;
+        const total = sub - descSalvo + frete;
+
+        document.getElementById('oscSubtotal').textContent = fmt(sub);
+        document.getElementById('oscFrete').textContent    = frete > 0 ? fmt(frete) : 'Grátis';
+        document.getElementById('oscDesconto').textContent = fmt(descSalvo);
+        document.getElementById('oscTotal').textContent    = fmt(total);
+
+        // Atualiza boleto e parcelas
+        document.getElementById('boletoValor').textContent = fmt(total);
+        atualizarParcelasValor(total);
+    }
+
+    // ─── Abas ──────────────────────────────────────────────────────────────
+    function setTab(tab) {
+        ['cartao','pix','boleto'].forEach(t => {
+            document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+            document.getElementById('panel-' + t).classList.toggle('active', t === tab);
+        });
+        if (tab === 'pix') iniciarTimerPix();
+        if (tab === 'boleto') gerarBoleto();
+    }
+
+    // ─── Formatações de dados pessoais ────────────────────────────────────
+    function formatarCPF(input) {
+        let v = input.value.replace(/\D/g, '').substring(0, 11);
+        v = v.replace(/(\d{3})(\d)/, '$1.$2');
+        v = v.replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3');
+        v = v.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4');
+        input.value = v;
+    }
+
+    function formatarTel(input) {
+        let v = input.value.replace(/\D/g, '').substring(0, 11);
+        if (v.length <= 10) {
+            v = v.replace(/(\d{2})(\d)/, '($1) $2');
+            v = v.replace(/(\d{4})(\d)/, '$1-$2');
+        } else {
+            v = v.replace(/(\d{2})(\d)/, '($1) $2');
+            v = v.replace(/(\d{5})(\d)/, '$1-$2');
+        }
+        input.value = v;
+    }
+
+    // ─── Busca de CEP via ViaCEP ───────────────────────────────────────────
+    let cepTimeout = null;
+    function formatarCEP(input) {
+        let v = input.value.replace(/\D/g, '').substring(0, 8);
+        if (v.length > 5) v = v.substring(0, 5) + '-' + v.substring(5);
+        input.value = v;
+
+        const digits = v.replace(/\D/g, '');
+        if (digits.length === 8) {
+            clearTimeout(cepTimeout);
+            cepTimeout = setTimeout(() => buscarCEP(digits), 400);
+        } else {
+            document.getElementById('cepOk').style.display  = 'none';
+            document.getElementById('cepErr').style.display = 'none';
+        }
+    }
+
+    function buscarCEP(cep) {
+        const spinner = document.getElementById('cepSpinner');
+        const ok      = document.getElementById('cepOk');
+        const err     = document.getElementById('cepErr');
+
+        spinner.style.display = 'inline';
+        ok.style.display      = 'none';
+        err.style.display     = 'none';
+
+        fetch(`https://viacep.com.br/ws/${cep}/json/`)
+            .then(r => r.json())
+            .then(data => {
+                spinner.style.display = 'none';
+                if (data.erro) {
+                    err.style.display = 'inline';
+                    return;
+                }
+                ok.style.display = 'inline';
+                document.getElementById('endereco').value   = data.logradouro  || '';
+                document.getElementById('bairro').value     = data.bairro       || '';
+                document.getElementById('cidade').value     = data.localidade   || '';
+                document.getElementById('estado').value     = data.uf           || '';
+                // Foca no campo número após preencher
+                setTimeout(() => document.getElementById('numero').focus(), 100);
+            })
+            .catch(() => {
+                spinner.style.display = 'none';
+                err.style.display     = 'inline';
+            });
+    }
+
+    
+    function formatarCartao(input) {
+        let v = input.value.replace(/\D/g, '').substring(0, 16);
+        input.value = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+        const display = v.padEnd(16, '•').replace(/(\d{4})/g, '$1 ').trim()
+            .replace(/[^•]/g, c => c).replace(/•{4}/g, d => {
+                const i = v.substring(0, v.length);
+                return i || '••••';
+            });
+        // Mostra os dígitos reais e bullets para o restante
+        let masked = '';
+        for (let i = 0; i < 16; i++) {
+            masked += (i < v.length) ? v[i] : '•';
+            if ((i + 1) % 4 === 0 && i < 15) masked += ' ';
+        }
+        document.getElementById('cardNumberDisplay').textContent = masked;
+    }
+
+    function formatarExp(input) {
+        let v = input.value.replace(/\D/g, '').substring(0, 4);
+        if (v.length >= 3) v = v.substring(0,2) + '/' + v.substring(2);
+        input.value = v;
+        document.getElementById('cardExpDisplay').textContent = v || 'MM/AA';
+    }
+
+    function selectFlag(el, nome, emoji) {
+        document.querySelectorAll('.flag-badge').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById('cardFlag').textContent = emoji;
+    }
+
+    // ─── Parcelas ──────────────────────────────────────────────────────────
+    function atualizarParcelasValor(total) {
+        const sel = document.getElementById('parcelas');
+        if (!sel) return;
+        const n = parseInt(sel.value);
+        let valorParc;
+        if (n <= 3) {
+            valorParc = total / n;
+        } else {
+            const taxa = n === 6 ? 0.0199 : 0.0249;
+            valorParc = (total * Math.pow(1 + taxa, n)) / n;
+        }
+        const info = document.getElementById('parcelasInfo');
+        const juros = n <= 3 ? 'sem juros' : 'com juros';
+        info.innerHTML = `Pagamento em <strong>${n}x</strong> de <strong>${fmt(valorParc)}</strong> ${juros}.`;
+        document.getElementById('valorParcela').textContent = fmt(valorParc);
+    }
+
+    function atualizarParcelas() {
+        const sub   = carrinho.reduce((s, p) => s + p.preco * p.quantidade, 0);
+        const frete = freteSalvo > 0 ? freteSalvo : 0;
+        const total = sub - descSalvo + frete;
+        atualizarParcelasValor(total);
+    }
+
+    // ─── Timer PIX ─────────────────────────────────────────────────────────
+    let pixInterval = null;
+    function iniciarTimerPix() {
+        if (pixInterval) return;
+        let seg = 1800; // 30 minutos
+        const el = document.getElementById('pixTimer');
+        pixInterval = setInterval(() => {
+            seg--;
+            if (seg <= 0) { clearInterval(pixInterval); el.textContent = '00:00'; return; }
+            const m = String(Math.floor(seg / 60)).padStart(2, '0');
+            const s = String(seg % 60).padStart(2, '0');
+            el.textContent = m + ':' + s;
+        }, 1000);
+    }
+
+    function copiarPix() {
+        navigator.clipboard.writeText('solarlab@ifsp.gov.br').catch(() => {});
+        const btn = document.getElementById('pixCopyBtn');
+        btn.textContent = '✓ Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2500);
+    }
+
+    // ─── Boleto ────────────────────────────────────────────────────────────
+    function gerarBoleto() {
+        // Vencimento = hoje + 3 dias úteis (simplesmente +3 para demo)
+        const venc = new Date();
+        venc.setDate(venc.getDate() + 3);
+        document.getElementById('boletoDueDate').textContent =
+            venc.toLocaleDateString('pt-BR');
+
+        // Número do documento aleatório
+        const numDoc = Math.floor(Math.random() * 9000000 + 1000000);
+        document.getElementById('boletoNumDoc').textContent = numDoc.toString();
+
+        // Gera código de barras SVG (representação visual interleaved)
+        gerarBarcodeSVG();
+    }
+
+    function gerarBarcodeSVG() {
+        const svg = document.getElementById('barcodeSvg');
+        // Padrão de barras baseado na linha digitável (visual)
+        const pattern = [
+            3,1,2,1,1,2,3,1,1,3,2,1,1,1,2,3,1,2,2,1,1,1,2,1,3,1,1,2,2,1,
+            1,3,1,1,2,1,2,2,1,1,3,1,1,2,1,1,2,3,1,2,1,1,2,1,1,3,2,1,1,2,
+            2,1,3,1,1,1,2,2,1,3,1,1,1,2,1,3,2,1,1,1,3,1,2,1,2,1,1,2,1,3,
+            1,1,2,2,1,1,2,1,3,1,1,2,1,2,1,3,1,2,1,1,2,1,1,3,2,1,1,2,1,1
+        ];
+
+        let x = 10;
+        let bars = '';
+        const h = 54;
+        pattern.forEach((w, i) => {
+            const width = w * 2.5;
+            if (i % 2 === 0) {
+                bars += `<rect x="${x}" y="5" width="${width}" height="${h}" fill="#1A3A52"/>`;
+            }
+            x += width;
+        });
+
+        svg.innerHTML = bars;
+        // Garante que o viewBox cubra o conteúdo
+        svg.setAttribute('viewBox', `0 0 ${x + 10} 64`);
+    }
+
+    function copiarBoleto() {
+        const linha = document.getElementById('boletoLinha').textContent;
+        navigator.clipboard.writeText(linha).catch(() => {});
+        const btn = document.getElementById('boletoCopyBtn');
+        btn.textContent = '✓ Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2500);
+    }
+
+    function simularDownload() {
+        alert('Em um ambiente real, o PDF do boleto seria gerado e baixado aqui.');
+    }
+    function simularEmail() {
+        alert('Boleto enviado para o e-mail cadastrado!');
+    }
+
+    // ─── Finalizar compra ──────────────────────────────────────────────────
+    function finalizarCompra() {
+        // Valida dados pessoais
+        const nome = document.getElementById('nomeCompleto').value.trim();
+        const cpf  = document.getElementById('cpf').value.replace(/\D/g,'');
+        const mail = document.getElementById('email').value.trim();
+        if (!nome) { alert('Por favor, informe seu nome completo.'); document.getElementById('nomeCompleto').focus(); return; }
+        if (cpf.length < 11) { alert('Por favor, informe um CPF válido.'); document.getElementById('cpf').focus(); return; }
+        if (!mail || !mail.includes('@')) { alert('Por favor, informe um e-mail válido.'); document.getElementById('email').focus(); return; }
+
+        const tabAtiva = document.querySelector('.pay-tab.active').id.replace('tab-','');
+
+        let titulo, msg, icone;
+        if (tabAtiva === 'cartao') {
+            const num = document.getElementById('cardNumber').value.replace(/\s/g,'');
+            if (num.length < 16) { alert('Por favor, preencha os dados do cartão.'); return; }
+            titulo = 'Pedido Confirmado!';
+            msg    = 'Pagamento no cartão processado com sucesso. Você receberá um e-mail de confirmação em breve.';
+            icone  = '🎉';
+        } else if (tabAtiva === 'pix') {
+            titulo = 'Aguardando Pagamento PIX';
+            msg    = 'Escaneie o QR Code ou use a chave PIX para concluir o pagamento. A confirmação chega em até 1 minuto.';
+            icone  = '🟩';
+        } else {
+            titulo = 'Boleto Gerado!';
+            msg    = 'Pague o boleto até a data de vencimento em qualquer banco ou lotérica. O pedido será confirmado após o pagamento.';
+            icone  = '📄';
+        }
+
+        document.getElementById('modalIcon').textContent  = icone;
+        document.getElementById('modalTitle').textContent = titulo;
+        document.getElementById('modalMsg').textContent   = msg;
+        document.getElementById('modalOverlay').classList.add('active');
+
+        // Limpa carrinho ao confirmar cartão
+        if (tabAtiva === 'cartao') {
+            localStorage.removeItem('solarlab_cart');
+            sessionStorage.removeItem('solarlab_frete');
+            sessionStorage.removeItem('solarlab_desconto');
+        }
+    }
+
+    document.getElementById('modalOverlay').addEventListener('click', function(e) {
+        if (e.target === this) this.classList.remove('active');
+    });
+
+    // ─── Init ──────────────────────────────────────────────────────────────
+    popularResumo();
+    gerarBoleto();
+    atualizarParcelas();
+    </script>
+</body>
+</html>

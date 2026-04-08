@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Lab Quest — Como Jogar</title>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <link rel="stylesheet" href="css/jogo.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo">
+                    <img src="midia/solar.png" alt="Solar Lab">
+                    <span>Solar<span style="color:var(--primary)">Lab</span></span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer">
+        <p class="nav-drawer-header">Navegação</p>
+        <a href="index.html#projeto" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Projeto
+        </a>
+        <a href="index.html#objetivos" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3"/></svg>Objetivos
+        </a>
+        <a href="componentes.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Componentes
+        </a>
+        <a href="banco.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>Banco de Dados
+        </a>
+        <a href="loja.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Loja
+        </a>
+        <a href="jogo.html" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01M17 12h.01M7 12h.01"/></svg>Jogo
+        </a>
+        <a href="auth.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Entrar
+        </a>
+        <div class="nav-drawer-footer">Solar Lab &copy; 2026 &middot; IFSP Bauru</div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-jogo">
+        <div class="container">
+            <div class="hero-jogo-content">
+                <span class="badge" style="margin-bottom:1rem;display:inline-flex">&#127381; Simulador Educativo</span>
+                <h1>Solar Lab <span style="color:var(--accent)">Quest</span></h1>
+                <p>Simule um dia inteiro com o seu rastreador solar — aprenda física, eletrônica e eficiência energética jogando.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISÃO GERAL -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Visão Geral do <span>Jogo</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Solar Lab Quest é um simulador de um dia completo com sua placa fotovoltaica. Gerencie variáveis físicas reais e maximize a eficiência energética.</p>
+            </div>
+
+            <div class="game-overview">
+                <div class="game-stat-card">
+                    <div class="game-stat-icon">☀️</div>
+                    <div class="game-stat-title">Duração</div>
+                    <div class="game-stat-value">1 dia</div>
+                </div>
+                <div class="game-stat-card">
+                    <div class="game-stat-icon">⚡</div>
+                    <div class="game-stat-title">Meta principal</div>
+                    <div class="game-stat-value">Max. Wh</div>
+                </div>
+                <div class="game-stat-card">
+                    <div class="game-stat-icon">🌦️</div>
+                    <div class="game-stat-title">Dados climáticos</div>
+                    <div class="game-stat-value">Reais (API)</div>
+                </div>
+                <div class="game-stat-card">
+                    <div class="game-stat-icon">📊</div>
+                    <div class="game-stat-title">Modelo físico</div>
+                    <div class="game-stat-value">P = G × A × η</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O QUE É O JOGO -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O que é o <span>Solar Lab Quest</span>?</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-text">
+                    <h3>Simulador Educativo de Rastreamento Solar</h3>
+                    <p>Solar Lab Quest é um jogo que roda diretamente no navegador (arquivo HTML único, sem instalação). Ele simula em tempo real um dia inteiro de operação do sistema de rastreamento solar do projeto IFSP Bauru. A cada ciclo de atualização, o jogo aplica as mesmas equações físicas utilizadas no projeto real para calcular a potência gerada pela placa fotovoltaica Sinosola SA10-36P.</p>
+                    <p>O diferencial educativo está na integração com dados climáticos reais: por meio de uma API de meteorologia, o jogo obtém condições atuais de irradiação, nebulosidade e temperatura para a cidade de Bauru — tornando cada sessão de jogo única e baseada em condições reais.</p>
+                    <div class="formula-box">
+                        <h4>Equação de Eficiência</h4>
+                        <div class="formula-text">η = P<sub>elétrica</sub> / (G × A)</div>
+                        <div class="formula-note">Onde G = Radiação solar [W/m²] &nbsp;|&nbsp; A = Área do painel [m²] &nbsp;|&nbsp; η = Eficiência [adimensional]</div>
+                    </div>
+                </div>
+                <div class="content-image">
+                    <img src="midia/PlacaSolar.png" alt="Placa Solar">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MECÂNICAS -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span>Mecânicas</span> do Jogo</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">O jogo opera em ciclos de simulação. A cada ciclo, variáveis são recalculadas e o painel se ajusta.</p>
+            </div>
+
+            <div class="mechanic-card">
+                <div class="mechanic-number">1</div>
+                <div class="mechanic-body">
+                    <h3>Busca de Dados Climáticos Reais</h3>
+                    <p>Ao iniciar o jogo, ele consulta uma API meteorológica para obter a temperatura, nebulosidade (nuvens, em %) e irradiação solar atual de Bauru. Esses dados definem as condições iniciais do dia simulado. Se a API não estiver disponível, o jogo usa dados estimados baseados na média histórica da cidade.</p>
+                </div>
+            </div>
+
+            <div class="mechanic-card">
+                <div class="mechanic-number">2</div>
+                <div class="mechanic-body">
+                    <h3>Modelo de Eficiência Baseado em Física</h3>
+                    <p>A eficiência do painel é calculada a partir da irradiação (G), da temperatura do painel, do alinhamento angular e das condições de nebulosidade. Temperatura mais alta reduz a eficiência (coeficiente de temperatura negativo). Nuvens reduzem a irradiação disponível. O rastreador compensa variações de ângulo solar ao longo do dia.</p>
+                </div>
+            </div>
+
+            <div class="mechanic-card">
+                <div class="mechanic-number">3</div>
+                <div class="mechanic-body">
+                    <h3>Progressão do Dia Solar</h3>
+                    <p>O jogo simula o arco solar do nascer ao pôr do sol. A irradiação segue uma curva senoidal que atinge o pico ao meio-dia. O rastreador acompanha este arco ajustando o ângulo da placa. O jogador pode observar o impacto de ativar ou desativar o rastreamento automático nos gráficos em tempo real.</p>
+                </div>
+            </div>
+
+            <div class="mechanic-card">
+                <div class="mechanic-number">4</div>
+                <div class="mechanic-body">
+                    <h3>Cálculo de Energia Acumulada</h3>
+                    <p>A energia total gerada (em Wh) é integrada ao longo do dia. A pontuação final é proporcional à eficiência total: quanto mais próximo o sistema operar da eficiência máxima teórica de 18%, maior a nota. Ao final do dia simulado, é exibido um relatório comparando o desempenho com e sem rastreamento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HUD — PAINEL -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Painel de <span>Informações (HUD)</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Durante o jogo você visualiza todas as variáveis físicas em tempo real.</p>
+            </div>
+
+            <div class="table-wrapper">
+                <div class="table-scroll">
+                    <table class="hud-table">
+                        <thead>
+                            <tr>
+                                <th>Ícone</th>
+                                <th>Variável</th>
+                                <th>Descrição</th>
+                                <th>Unidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>☀️</td><td>Irradiação Solar (G)</td><td>Energia solar incidente no painel no momento atual</td><td>W/m²</td></tr>
+                            <tr><td>⚡</td><td>Potência Elétrica</td><td>Potência instantânea gerada pela placa (P = G × A × η)</td><td>W</td></tr>
+                            <tr><td>🔋</td><td>Energia Acumulada</td><td>Energia total gerada desde o início do dia</td><td>Wh</td></tr>
+                            <tr><td>🌡️</td><td>Temperatura</td><td>Temperatura do painel — afeta negativamente a eficiência</td><td>°C</td></tr>
+                            <tr><td>☁️</td><td>Nebulosidade</td><td>Cobertura de nuvens — reduz a irradiação disponível</td><td>%</td></tr>
+                            <tr><td>📐</td><td>Ângulo de Rastreamento</td><td>Posição atual do motor Nema 17 em relação ao sol</td><td>graus</td></tr>
+                            <tr><td>📊</td><td>Eficiência (η)</td><td>Relação entre energia gerada e energia máxima possível</td><td>%</td></tr>
+                            <tr><td>🕐</td><td>Hora Simulada</td><td>Hora do dia na simulação — nascer ao pôr do sol</td><td>hh:mm</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CENA VISUAL -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Cena <span>Visual</span> do Jogo</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-image">
+                    <img src="midia/EstruturA.png" alt="Estrutura do rastreador">
+                </div>
+                <div class="content-text">
+                    <h3>Representação Animada do Sistema</h3>
+                    <p>A cena do jogo é um desenho animado (estilo cartoon) que representa o sistema de rastreamento solar em operação. Todos os elementos do projeto real aparecem na cena:</p>
+                    <div class="scene-legend">
+                        <div class="scene-item">
+                            <div class="scene-dot" style="background:#FF9500"></div>
+                            Sol — segue o arco solar
+                        </div>
+                        <div class="scene-item">
+                            <div class="scene-dot" style="background:#1A3A52"></div>
+                            Estrutura Tipo A
+                        </div>
+                        <div class="scene-item">
+                            <div class="scene-dot" style="background:#4A90D9"></div>
+                            Placa Fotovoltaica
+                        </div>
+                        <div class="scene-item">
+                            <div class="scene-dot" style="background:#27AE60"></div>
+                            Indicadores LDR
+                        </div>
+                        <div class="scene-item">
+                            <div class="scene-dot" style="background:#FDB913"></div>
+                            Raios de luz / irradiação
+                        </div>
+                        <div class="scene-item">
+                            <div class="scene-dot" style="background:#E8E8E8"></div>
+                            Nuvens animadas
+                        </div>
+                    </div>
+                    <p style="margin-top:1rem">A placa rotaciona visivelmente na cena conforme o ângulo do motor muda. Os raios solares ficam mais intensos ou mais fracos de acordo com a irradiação atual, dando um feedback visual imediato sobre a geração de energia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONDIÇÕES CLIMÁTICAS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Condições <span>Climáticas</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">O jogo simula diferentes condições do tempo que afetam diretamente a geração solar.</p>
+            </div>
+
+            <div class="weather-badges">
+                <div class="weather-badge">☀️ Céu limpo — irradiação máxima (800–1000 W/m²)</div>
+                <div class="weather-badge">⛅ Parcialmente nublado — irradiação reduzida (~50-70%)</div>
+                <div class="weather-badge">🌥️ Muito nublado — irradiação baixa (~20-40%)</div>
+                <div class="weather-badge">🌧️ Chuva — irradiação mínima (~5-15%)</div>
+                <div class="weather-badge">🌤️ Passagem de nuvens — variação dinâmica</div>
+            </div>
+
+            <p style="margin-top:1.5rem;color:var(--text-light)">Quando o jogo busca dados da API climática de Bauru, a nebulosidade atual é usada para definir qual dessas condições está ativa. O modelo ajusta o fator de transmissão atmosférica conforme o código de clima retornado pela API.</p>
+        </div>
+    </section>
+
+    <!-- PONTUAÇÃO -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span>Pontuação</span> e Objetivos</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="scoring-grid">
+                <div class="scoring-item">
+                    <h4>⚡ Energia Total</h4>
+                    <p>Wh acumulados ao longo do dia — principal métrica de desempenho.</p>
+                </div>
+                <div class="scoring-item">
+                    <h4>📊 Eficiência Média</h4>
+                    <p>Porcentagem da eficiência máxima teórica (18%) que foi atingida.</p>
+                </div>
+                <div class="scoring-item">
+                    <h4>🎯 Alinhamento</h4>
+                    <p>Quantas vezes o rastreador manteve o ângulo ótimo com o sol.</p>
+                </div>
+                <div class="scoring-item">
+                    <h4>🏆 Pontuação Final</h4>
+                    <p>Combinação ponderada das três métricas acima. Máximo: 10.000 pts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DICAS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Dicas para <span>Maximizar</span> a Pontuação</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <ul class="tip-list">
+                <li><span class="tip-bullet">01</span>Mantenha o rastreamento automático sempre ativado — ele compensa a variação do ângulo solar ao longo do dia e pode aumentar a geração em até 30%.</li>
+                <li><span class="tip-bullet">02</span>Observe a temperatura do painel: acima de 25°C, a eficiência começa a cair. Em dias muito quentes, a perda pode chegar a 10–15% da potência nominal.</li>
+                <li><span class="tip-bullet">03</span>O período de maior irradiação ocorre entre 10h e 14h. Priorize manter o alinhamento preciso nesse intervalo, pois representa a maior parcela da energia diária.</li>
+                <li><span class="tip-bullet">04</span>Em dias nublados, o rastreamento ainda é vantajoso pois capta a radiação difusa de forma mais eficiente quando o ângulo está correto.</li>
+                <li><span class="tip-bullet">05</span>Acompanhe o gráfico de potência vs. tempo: se a curva apresentar quedas bruscas, pode indicar desalinhamento — corrija o ângulo manualmente se o rastreador automático estiver desativado.</li>
+                <li><span class="tip-bullet">06</span>Compare seus resultados com e sem rastreamento ao final do dia para entender numericamente o ganho do sistema automatizado versus uma placa estática.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="cta-jogo">
+                <h2>&#127381; Pronto para Jogar?</h2>
+                <p>Abra o Solar Lab Quest e simule um dia completo com seu rastreador solar. Os dados do clima de Bauru são carregados automaticamente!</p>
+                <a href="quest.html" class="btn-play">&#9654; Iniciar o Solar Quest</a>
+                <a href="game.html" class="btn-play">&#9654; Iniciar o Solar Bot</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom:1rem">
+                        <img src="midia/solar.png" alt="Solar Lab" style="filter:brightness(0) invert(1)">
+                        <span style="color:#fff">Solar<span style="color:var(--accent)">Lab</span></span>
+                    </div>
+                    <p>Sistema de rastreamento solar automatizado para placa fotovoltaica — IFSP Bauru.</p>
+                </div>
+                <div class="footer-section"><h4>Projeto</h4><ul><li><a href="index.html#projeto">Sobre</a></li><li><a href="index.html#objetivos">Objetivos</a></li><li><a href="componentes.html">Componentes</a></li></ul></div>
+                <div class="footer-section"><h4>Documentação</h4><ul><li><a href="banco.html">Banco de Dados</a></li><li><a href="jogo.html">Como Jogar</a></li></ul></div>
+                <div class="footer-section"><h4>Instituição</h4><ul><li><a href="#">IFSP Bauru</a></li><li><a href="auth.html">Entrar</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 IFSP Campus Bauru. Todos os direitos reservados.</span>
+                <span>Projeto Integrador &mdash; Sistema de Rastreamento Solar Automatizado</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

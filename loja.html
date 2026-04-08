@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja &mdash; Solar Lab</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+
+
+    <link rel="stylesheet" href="css/loja.css">
+</head>
+<body>
+    <nav class="navbar"><div class="container"><div class="navbar-content">
+        <a href="index.html" class="logo"><img src="midia/solar.png" alt="Solar Lab"><span>Solar<span style="color:var(--primary)">Lab</span></span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </div></div></nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer">
+        <p class="nav-drawer-header">Navega&ccedil;&atilde;o</p>
+        <a href="index.html#projeto" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Projeto</a>
+        <a href="index.html#objetivos" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3"/></svg>Objetivos</a>
+        <a href="index.html#metodologia" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Metodologia</a>
+        <a href="componentes.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Componentes</a>
+        <a href="banco.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>Banco de Dados</a>
+        <a href="loja.html" class="nav-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Loja</a>
+        <a href="auth.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Entrar</a>
+        <div class="nav-drawer-footer">Solar Lab &copy; 2026 &middot; IFSP Bauru</div>
+    </nav>
+
+    <section class="hero-loja">
+        <div class="container"><div class="hero-loja-content">
+            <span class="badge" style="margin-bottom:1rem;display:inline-flex">&#128722; Componentes</span>
+            <h1>Loja de Componentes</h1>
+            <p>Encontre todos os componentes necess&aacute;rios para o seu projeto de rastreamento solar</p>
+            <div class="cart-header" style="display:none">
+                <button class="btn btn-primary" id="cartBtn">
+                    &#128722; Carrinho (<span id="cartCount">0</span>)
+                </button>
+            </div>
+        </div></div>
+    </section>
+
+    <section class="filters-section">
+        <div class="container"><div class="filters">
+            <button class="filter-btn active" data-filter="todos">Todos</button>
+            <button class="filter-btn" data-filter="estrutura">Estrutura</button>
+            <button class="filter-btn" data-filter="motor">Motor</button>
+            <button class="filter-btn" data-filter="sensor">Sensor</button>
+            <button class="filter-btn" data-filter="controlador">Controlador</button>
+            <button class="filter-btn" data-filter="eletronica">Eletr&ocirc;nica</button>
+        </div></div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid" id="produtosGrid"></div>
+        </div>
+    </section>
+
+    <footer class="footer"><div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo" style="margin-bottom:1rem"><img src="midia/solar.png" alt="" style="filter:brightness(0) invert(1)"><span style="color:#fff">Solar<span style="color:var(--accent)">Lab</span></span></div>
+                <p>Sistema de rastreamento solar automatizado &mdash; IFSP Bauru.</p>
+                <div class="footer-social"><a href="#" class="social-icon"><img src="midia/Linkedin.png" alt="LinkedIn"></a><a href="#" class="social-icon"><img src="midia/X.png" alt="X"></a></div>
+            </div>
+            <div class="footer-section"><h4>Projeto</h4><ul><li><a href="index.html#projeto">Sobre</a></li><li><a href="index.html#objetivos">Objetivos</a></li><li><a href="componentes.html">Componentes</a></li></ul></div>
+            <div class="footer-section"><h4>Documenta&ccedil;&atilde;o</h4><ul><li><a href="banco.html">Banco de Dados</a></li><li><a href="banco.html">DER</a></li><li><a href="banco.html">Dicion&aacute;rio</a></li></ul></div>
+            <div class="footer-section"><h4>Institui&ccedil;&atilde;o</h4><ul><li><a href="#">IFSP Bauru</a></li><li><a href="carrinho.html">Carrinho</a></li><li><a href="auth.html">Entrar</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><span>&copy; 2026 IFSP Campus Bauru. Todos os direitos reservados.</span><span>Projeto Integrador &mdash; Sistema de Rastreamento Solar</span></div>
+    </div></footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script src="js/loja.js"></script>
+</body>
+</html>

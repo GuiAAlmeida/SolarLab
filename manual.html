@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Ligações — Solar Lab</title>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <link rel="stylesheet" href="css/manual.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo">
+                    <img src="midia/solar.png" alt="Solar Lab">
+                    <span>Solar<span style="color:var(--primary)">Lab</span></span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer">
+        <p class="nav-drawer-header">Navegação</p>
+        <a href="index.html#projeto" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Projeto</a>
+        <a href="index.html#objetivos" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3"/></svg>Objetivos</a>
+        <a href="componentes.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Componentes</a>
+        <a href="banco.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>Banco de Dados</a>
+        <a href="loja.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Loja</a>
+        <a href="manual.html" class="nav-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Manual</a>
+        <a href="auth.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Entrar</a>
+        <div class="nav-drawer-footer">Solar Lab &copy; 2026 &middot; IFSP Bauru</div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-manual">
+        <div class="container">
+            <div class="hero-manual-content">
+                <span class="badge" style="margin-bottom:1rem;display:inline-flex">&#128196; Manual Técnico</span>
+                <h1>Manual de <span style="color:var(--accent)">Ligações</span></h1>
+                <p>Guia completo de como conectar corretamente cada componente ao ESP-32 para montar o sistema de rastreamento solar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVISO -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="warning-box">
+                <div class="warn-icon">⚠️</div>
+                <p><strong>Atenção antes de ligar:</strong> Sempre desligue a fonte de alimentação antes de fazer ou alterar qualquer ligação. Confirme a tensão de operação de cada componente (3.3V ou 5V) antes de conectar ao ESP-32. O ESP-32 opera com lógica de 3.3V — pinos de 5V podem danificar o microcontrolador permanentemente. Use um multímetro para verificar as tensões antes de energizar o circuito.</p>
+            </div>
+
+            <!-- OVERVIEW DIAGRAM -->
+            <div class="overview-diagram">
+                <h3>&#9881; Diagrama Geral do Sistema</h3>
+                <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto">
+                    <!-- ESP32 Central -->
+                    <rect x="300" y="110" width="200" height="100" rx="8" fill="#1A3A52" stroke="#FF9500" stroke-width="2"/>
+                    <text x="400" y="155" text-anchor="middle" fill="#FF9500" font-size="13" font-weight="bold" font-family="monospace">ESP-32</text>
+                    <text x="400" y="173" text-anchor="middle" fill="#ccc" font-size="10" font-family="monospace">Microcontrolador</text>
+                    <text x="400" y="189" text-anchor="middle" fill="#aaa" font-size="9" font-family="monospace">3.3V Logic</text>
+
+                    <!-- LDR x4 -->
+                    <rect x="20" y="20" width="110" height="50" rx="6" fill="#FFF3E0" stroke="#FF9500" stroke-width="1.5"/>
+                    <text x="75" y="42" text-anchor="middle" fill="#E07800" font-size="11" font-weight="bold" font-family="monospace">LDR x4</text>
+                    <text x="75" y="57" text-anchor="middle" fill="#888" font-size="9" font-family="monospace">GPIO 32-35</text>
+                    <line x1="130" y1="45" x2="295" y2="130" stroke="#FF9500" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+                    <!-- DS18B20 -->
+                    <rect x="20" y="100" width="110" height="50" rx="6" fill="#E8F5E9" stroke="#27AE60" stroke-width="1.5"/>
+                    <text x="75" y="122" text-anchor="middle" fill="#2E7D32" font-size="11" font-weight="bold" font-family="monospace">DS18B20</text>
+                    <text x="75" y="137" text-anchor="middle" fill="#888" font-size="9" font-family="monospace">GPIO 4 (1-Wire)</text>
+                    <line x1="130" y1="125" x2="295" y2="148" stroke="#27AE60" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+                    <!-- ACS712 -->
+                    <rect x="20" y="180" width="110" height="50" rx="6" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+                    <text x="75" y="202" text-anchor="middle" fill="#1565C0" font-size="11" font-weight="bold" font-family="monospace">ACS712</text>
+                    <text x="75" y="217" text-anchor="middle" fill="#888" font-size="9" font-family="monospace">GPIO 36</text>
+                    <line x1="130" y1="205" x2="295" y2="175" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+                    <!-- ZMPT101B -->
+                    <rect x="20" y="260" width="110" height="50" rx="6" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+                    <text x="75" y="282" text-anchor="middle" fill="#6A1B9A" font-size="11" font-weight="bold" font-family="monospace">ZMPT101B</text>
+                    <text x="75" y="297" text-anchor="middle" fill="#888" font-size="9" font-family="monospace">GPIO 39</text>
+                    <line x1="130" y1="285" x2="295" y2="200" stroke="#6A1B9A" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+                    <!-- Ponte H -->
+                    <rect x="670" y="20" width="110" height="50" rx="6" fill="#FFF3E0" stroke="#FF6F00" stroke-width="1.5"/>
+                    <text x="725" y="42" text-anchor="middle" fill="#FF6F00" font-size="11" font-weight="bold" font-family="monospace">Ponte H</text>
+                    <text x="725" y="57" text-anchor="middle" fill="#888" font-size="9" font-family="monospace">GPIO 25,26,27</text>
+                    <line x1="510" y1="130" x2="665" y2="45" stroke="#FF6F00" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+                    <!-- Nema 17 -->
+                    <rect x="670" y="100" width="110" height="50" rx="6" fill="#ECEFF1" stroke="#546E7A" stroke-width="1.5"/>
+                    <text x="725" y="122" text-anchor="middle" fill="#546E7A" font-size="11" font-weight="bold" font-family="monospace">Nema 17</text>
+                    <text x="725" y="137" text-anchor="middle" fill="#888" font-size="9" font-family="monospace">via Ponte H</text>
+                    <line x1="725" y1="100" x2="725" y2="75" stroke="#546E7A" stroke-width="1.5"/>
+
+                    <!-- MicroSD -->
+                    <rect x="670" y="180" width="110" height="50" rx="6" fill="#E0F2F1" stroke="#00695C" stroke-width="1.5"/>
+                    <text x="725" y="202" text-anchor="middle" fill="#00695C" font-size="11" font-weight="bold" font-family="monospace">MicroSD</text>
+                    <text x="725" y="217" text-anchor="middle" fill="#888" font-size="9" font-family="monospace">SPI: 5,18,19,23</text>
+                    <line x1="510" y1="175" x2="665" y2="205" stroke="#00695C" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+                    <!-- Power supply -->
+                    <rect x="340" y="265" width="120" height="40" rx="6" fill="#37474F" stroke="#78909C" stroke-width="1.5"/>
+                    <text x="400" y="283" text-anchor="middle" fill="#ccc" font-size="10" font-family="monospace">Fonte 5V / 12V</text>
+                    <text x="400" y="297" text-anchor="middle" fill="#888" font-size="9" font-family="monospace">VIN / GND</text>
+                    <line x1="400" y1="265" x2="400" y2="215" stroke="#78909C" stroke-width="1.5"/>
+                </svg>
+                <div class="wire-legend" style="justify-content:center;margin-top:1rem">
+                    <div class="wire-color"><div class="wire-dot" style="background:#FF9500"></div> LDR / Estrutura</div>
+                    <div class="wire-color"><div class="wire-dot" style="background:#27AE60"></div> Temperatura</div>
+                    <div class="wire-color"><div class="wire-dot" style="background:#1565C0"></div> Corrente</div>
+                    <div class="wire-color"><div class="wire-dot" style="background:#6A1B9A"></div> Tensão</div>
+                    <div class="wire-color"><div class="wire-dot" style="background:#FF6F00"></div> Motor</div>
+                    <div class="wire-color"><div class="wire-dot" style="background:#00695C"></div> Armazenamento</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 1. LDR ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="wiring-block">
+                <div class="wiring-header">
+                    <div class="wiring-header-icon">💡</div>
+                    <div>
+                        <h2>Sensores LDR — Detecção Solar</h2>
+                        <p>4 sensores em configuração T invertido na estrutura mecânica</p>
+                    </div>
+                </div>
+                <div class="wiring-body">
+                    <div class="wiring-grid">
+                        <div class="wiring-image-box"><img src="midia/LDR.png" alt="Sensor LDR"></div>
+                        <div class="wiring-desc">
+                            <h3>Princípio de Funcionamento</h3>
+                            <p>Cada LDR é um resistor fotossensível que reduz sua resistência proporcionalmente à intensidade da luz incidente. Conectado em divisor de tensão com um resistor fixo de 10kΩ, o ESP-32 lê a tensão resultante pelo pino ADC e compara os quatro valores para determinar a direção do sol.</p>
+                            <p>Os 4 sensores são posicionados nos quadrantes Norte, Sul, Leste e Oeste da estrutura T. Quando o painel está perfeitamente alinhado com o sol, todos os quatro devem mostrar valores similares.</p>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="pin-table">
+                            <thead><tr><th>Sensor</th><th>Pino LDR (1)</th><th>Pino LDR (2)</th><th>Resistor Pull-down</th><th>Pino ESP-32</th><th>Função</th></tr></thead>
+                            <tbody>
+                                <tr><td>LDR Norte</td><td><span class="pin-tag vcc">3.3V</span></td><td>Saída → ADC</td><td>10kΩ → GND</td><td><span class="pin-tag esp">GPIO 32</span></td><td>Detecção Norte</td></tr>
+                                <tr><td>LDR Sul</td><td><span class="pin-tag vcc">3.3V</span></td><td>Saída → ADC</td><td>10kΩ → GND</td><td><span class="pin-tag esp">GPIO 33</span></td><td>Detecção Sul</td></tr>
+                                <tr><td>LDR Leste</td><td><span class="pin-tag vcc">3.3V</span></td><td>Saída → ADC</td><td>10kΩ → GND</td><td><span class="pin-tag esp">GPIO 34</span></td><td>Detecção Leste</td></tr>
+                                <tr><td>LDR Oeste</td><td><span class="pin-tag vcc">3.3V</span></td><td>Saída → ADC</td><td>10kΩ → GND</td><td><span class="pin-tag esp">GPIO 35</span></td><td>Detecção Oeste</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top:1.25rem">
+                        <h4 style="font-size:.9rem;margin-bottom:.75rem;color:var(--text)">&#128295; Passo a Passo</h4>
+                        <ul class="step-list">
+                            <li><span class="step-num">1</span>Conecte um terminal de cada LDR ao pino 3.3V do ESP-32.</li>
+                            <li><span class="step-num">2</span>Conecte o outro terminal ao pino ADC correspondente do ESP-32 e também ao resistor de 10kΩ.</li>
+                            <li><span class="step-num">3</span>Conecte o outro terminal do resistor de 10kΩ ao GND.</li>
+                            <li><span class="step-num">4</span>Repita para os 4 sensores, usando os pinos GPIO 32, 33, 34 e 35.</li>
+                            <li><span class="step-num">5</span>No código, configure os pinos como entradas analógicas com <code>analogRead(GPIO_NUM_32)</code>, etc.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 2. DS18B20 ===== -->
+            <div class="wiring-block">
+                <div class="wiring-header">
+                    <div class="wiring-header-icon">🌡️</div>
+                    <div>
+                        <h2>Sensor de Temperatura DS18B20</h2>
+                        <p>Protocolo OneWire — 1 único fio de dados</p>
+                    </div>
+                </div>
+                <div class="wiring-body">
+                    <div class="wiring-grid">
+                        <div class="wiring-image-box"><img src="midia/DS18B20.png" alt="DS18B20"></div>
+                        <div class="wiring-desc">
+                            <h3>Comunicação OneWire</h3>
+                            <p>O DS18B20 utiliza o protocolo OneWire, que permite comunicação com apenas um fio de dados. O resistor de pull-up de 4.7kΩ é obrigatório entre o pino DATA e o VCC — sem ele, o sensor não comunica.</p>
+                            <p>O sensor é encapsulado em estojo impermeável TO-92 e pode ser instalado diretamente sobre a superfície do painel para medir a temperatura real em operação. A faixa de operação é -55°C a +125°C.</p>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="pin-table">
+                            <thead><tr><th>Pino DS18B20</th><th>Cor do fio</th><th>Conectar em</th><th>Observação</th></tr></thead>
+                            <tbody>
+                                <tr><td>VCC (pino 3)</td><td>Vermelho</td><td><span class="pin-tag vcc">3.3V</span></td><td>Alimentação do sensor</td></tr>
+                                <tr><td>GND (pino 1)</td><td>Preto</td><td><span class="pin-tag gnd">GND</span></td><td>Terra</td></tr>
+                                <tr><td>DATA (pino 2)</td><td>Amarelo</td><td><span class="pin-tag esp">GPIO 4</span></td><td>Requer pull-up 4.7kΩ para VCC</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top:1.25rem">
+                        <h4 style="font-size:.9rem;margin-bottom:.75rem;color:var(--text)">&#128295; Passo a Passo</h4>
+                        <ul class="step-list">
+                            <li><span class="step-num">1</span>Conecte VCC (fio vermelho) ao pino 3.3V do ESP-32.</li>
+                            <li><span class="step-num">2</span>Conecte GND (fio preto) ao GND do ESP-32.</li>
+                            <li><span class="step-num">3</span>Conecte DATA (fio amarelo) ao GPIO 4 do ESP-32.</li>
+                            <li><span class="step-num">4</span>Instale um resistor de 4.7kΩ entre o fio DATA e o VCC (3.3V). Este resistor é obrigatório.</li>
+                            <li><span class="step-num">5</span>Use a biblioteca <code>OneWire</code> + <code>DallasTemperature</code> no código Arduino/ESP-IDF.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 3. ACS712 ===== -->
+            <div class="wiring-block">
+                <div class="wiring-header">
+                    <div class="wiring-header-icon">⚡</div>
+                    <div>
+                        <h2>Sensor de Corrente ACS712</h2>
+                        <p>Medição da corrente gerada pela placa fotovoltaica</p>
+                    </div>
+                </div>
+                <div class="wiring-body">
+                    <div class="wiring-grid">
+                        <div class="wiring-image-box"><img src="midia/ACS712.png" alt="ACS712"></div>
+                        <div class="wiring-desc">
+                            <h3>Medição por Efeito Hall</h3>
+                            <p>O ACS712 mede corrente elétrica usando o efeito Hall — sem interromper o circuito. A corrente a ser medida passa pelos pinos IP+ e IP- do módulo. A saída é analógica, centrada em 2.5V (sem corrente) e variando ±185mV por Ampere (modelo 5A).</p>
+                            <p>No circuito do projeto, o sensor é instalado em série entre a saída positiva da placa fotovoltaica e a carga, permitindo medir a corrente gerada em tempo real.</p>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="pin-table">
+                            <thead><tr><th>Pino ACS712</th><th>Conectar em</th><th>Observação</th></tr></thead>
+                            <tbody>
+                                <tr><td>VCC</td><td><span class="pin-tag vcc">5V</span></td><td>O módulo ACS712 requer 5V (não 3.3V)</td></tr>
+                                <tr><td>GND</td><td><span class="pin-tag gnd">GND</span></td><td>Terra compartilhado</td></tr>
+                                <tr><td>OUT</td><td><span class="pin-tag esp">GPIO 36</span></td><td>Saída analógica — GPIO 36 é somente leitura no ESP-32</td></tr>
+                                <tr><td>IP+</td><td>Positivo da placa solar</td><td>Entrada de corrente a medir</td></tr>
+                                <tr><td>IP-</td><td>Carga / bateria</td><td>Saída de corrente</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top:1.25rem">
+                        <h4 style="font-size:.9rem;margin-bottom:.75rem;color:var(--text)">⚠️ Atenção — Divisor de Tensão</h4>
+                        <p style="font-size:.88rem;color:var(--text-light);line-height:1.7">O módulo ACS712 opera com VCC de 5V e sua saída pode atingir até 5V. Como o ESP-32 suporta apenas 3.3V nos pinos ADC, é necessário usar um divisor de tensão resistivo (exemplo: 10kΩ + 10kΩ) entre o pino OUT e o GPIO 36, reduzindo o nível para ~2.5V máximo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 4. ZMPT101B ===== -->
+            <div class="wiring-block">
+                <div class="wiring-header">
+                    <div class="wiring-header-icon">🔌</div>
+                    <div>
+                        <h2>Sensor de Tensão ZMPT101B</h2>
+                        <p>Medição da tensão CC gerada pela placa fotovoltaica</p>
+                    </div>
+                </div>
+                <div class="wiring-body">
+                    <div class="wiring-grid">
+                        <div class="wiring-image-box"><img src="midia/ZMPT101B.png" alt="ZMPT101B"></div>
+                        <div class="wiring-desc">
+                            <h3>Transformador de Tensão</h3>
+                            <p>O módulo ZMPT101B contém um transformador miniatura que isola galvanicamente a tensão medida do circuito de controle. A saída é proporcional à tensão de entrada, escalada para um nível seguro para o ADC do ESP-32.</p>
+                            <p>No projeto, ele mede a tensão CC nos terminais da placa fotovoltaica, permitindo calcular a potência gerada combinado com a leitura do ACS712 (P = V × I).</p>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="pin-table">
+                            <thead><tr><th>Pino ZMPT101B</th><th>Conectar em</th><th>Observação</th></tr></thead>
+                            <tbody>
+                                <tr><td>VCC</td><td><span class="pin-tag vcc">5V</span></td><td>Alimentação do módulo</td></tr>
+                                <tr><td>GND</td><td><span class="pin-tag gnd">GND</span></td><td>Terra</td></tr>
+                                <tr><td>OUT</td><td><span class="pin-tag esp">GPIO 39</span></td><td>Saída analógica — GPIO 39 é somente leitura</td></tr>
+                                <tr><td>IN+ / IN-</td><td>Terminais da placa solar</td><td>Conectar em paralelo com a carga</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 5. PONTE H / NEMA 17 ===== -->
+            <div class="wiring-block">
+                <div class="wiring-header">
+                    <div class="wiring-header-icon">&#9881;</div>
+                    <div>
+                        <h2>Driver Ponte H (L9110s) + Motor Nema 17</h2>
+                        <p>Controle bidirecional do motor de passo</p>
+                    </div>
+                </div>
+                <div class="wiring-body">
+                    <div class="wiring-grid">
+                        <div class="wiring-image-box"><img src="midia/PonteH.png" alt="Ponte H"></div>
+                        <div class="wiring-desc">
+                            <h3>Driver L9110s</h3>
+                            <p>O driver Ponte H permite controlar o motor Nema 17 em ambas as direções e com velocidade variável via PWM. O ESP-32 envia sinais de controle (nível 3.3V) para os pinos de entrada do driver, que por sua vez fornece a corrente necessária (até 800mA por canal) para acionar as bobinas do motor.</p>
+                            <p>O Nema 17 é um motor bipolar com 4 fios (2 bobinas). Cada bobina é controlada por um canal do driver L9110s.</p>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="pin-table">
+                            <thead><tr><th>Pino L9110s</th><th>Conectar em</th><th>Pino Nema 17</th><th>Observação</th></tr></thead>
+                            <tbody>
+                                <tr><td>VCC</td><td><span class="pin-tag vcc">12V</span></td><td>—</td><td>Tensão do motor (fonte externa)</td></tr>
+                                <tr><td>GND</td><td><span class="pin-tag gnd">GND</span></td><td>—</td><td>Terra compartilhado com ESP-32</td></tr>
+                                <tr><td>A-IA</td><td><span class="pin-tag esp">GPIO 25</span></td><td>—</td><td>Controle direção bobina A</td></tr>
+                                <tr><td>A-IB</td><td><span class="pin-tag esp">GPIO 26</span></td><td>—</td><td>Controle PWM bobina A</td></tr>
+                                <tr><td>B-IA</td><td><span class="pin-tag esp">GPIO 27</span></td><td>—</td><td>Controle direção bobina B</td></tr>
+                                <tr><td>B-IB</td><td><span class="pin-tag esp">GPIO 14</span></td><td>—</td><td>Controle PWM bobina B</td></tr>
+                                <tr><td>Motor A+</td><td>—</td><td>Fio vermelho</td><td>Bobina A positivo</td></tr>
+                                <tr><td>Motor A-</td><td>—</td><td>Fio verde</td><td>Bobina A negativo</td></tr>
+                                <tr><td>Motor B+</td><td>—</td><td>Fio azul</td><td>Bobina B positivo</td></tr>
+                                <tr><td>Motor B-</td><td>—</td><td>Fio preto</td><td>Bobina B negativo</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top:1.25rem">
+                        <h4 style="font-size:.9rem;margin-bottom:.75rem;color:var(--text)">&#128295; Importante — Fonte Separada para o Motor</h4>
+                        <p style="font-size:.88rem;color:var(--text-light);line-height:1.7">O motor Nema 17 requer 12V e pode consumir picos de corrente elevados. Use sempre uma fonte de alimentação separada para o motor. Conecte apenas o GND em comum com o ESP-32. Nunca alimente o motor pela porta USB do ESP-32.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 6. MICROSD ===== -->
+            <div class="wiring-block">
+                <div class="wiring-header">
+                    <div class="wiring-header-icon">&#128190;</div>
+                    <div>
+                        <h2>Módulo Cartão MicroSD</h2>
+                        <p>Armazenamento local dos dados coletados — protocolo SPI</p>
+                    </div>
+                </div>
+                <div class="wiring-body">
+                    <div class="wiring-grid">
+                        <div class="wiring-image-box"><img src="midia/microsd.png" alt="MicroSD"></div>
+                        <div class="wiring-desc">
+                            <h3>Comunicação SPI</h3>
+                            <p>O módulo de cartão MicroSD se comunica via protocolo SPI de 4 fios: MOSI (dados ao SD), MISO (dados do SD), SCK (clock) e CS (chip select). O ESP-32 possui um barramento SPI dedicado que pode ser compartilhado com outros dispositivos SPI usando pinos CS distintos.</p>
+                            <p>O módulo registra em intervalos configuráveis: tensão, corrente, potência, temperatura e ângulo do rastreador — formando o histórico de desempenho do sistema.</p>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="pin-table">
+                            <thead><tr><th>Pino MicroSD</th><th>Conectar em</th><th>Função SPI</th></tr></thead>
+                            <tbody>
+                                <tr><td>VCC</td><td><span class="pin-tag vcc">3.3V</span></td><td>Alimentação</td></tr>
+                                <tr><td>GND</td><td><span class="pin-tag gnd">GND</span></td><td>Terra</td></tr>
+                                <tr><td>CS</td><td><span class="pin-tag esp">GPIO 5</span></td><td>Chip Select</td></tr>
+                                <tr><td>SCK</td><td><span class="pin-tag esp">GPIO 18</span></td><td>Clock SPI</td></tr>
+                                <tr><td>MISO</td><td><span class="pin-tag esp">GPIO 19</span></td><td>Master In Slave Out</td></tr>
+                                <tr><td>MOSI</td><td><span class="pin-tag esp">GPIO 23</span></td><td>Master Out Slave In</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESUMO DE PINOS -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Resumo de <span>Pinos do ESP-32</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Mapa completo de todos os pinos utilizados no projeto.</p>
+            </div>
+
+            <div class="table-wrapper">
+                <div class="table-scroll">
+                    <table class="technical-table">
+                        <thead>
+                            <tr><th>GPIO</th><th>Componente</th><th>Sinal</th><th>Tipo</th><th>Tensão</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>GPIO 4</td><td>DS18B20</td><td>DATA (OneWire)</td><td>Digital I/O</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 5</td><td>MicroSD</td><td>CS (SPI)</td><td>Digital Output</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 14</td><td>Ponte H</td><td>B-IB PWM</td><td>PWM Output</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 18</td><td>MicroSD</td><td>SCK (SPI)</td><td>Digital Output</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 19</td><td>MicroSD</td><td>MISO (SPI)</td><td>Digital Input</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 23</td><td>MicroSD</td><td>MOSI (SPI)</td><td>Digital Output</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 25</td><td>Ponte H</td><td>A-IA</td><td>Digital Output</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 26</td><td>Ponte H</td><td>A-IB PWM</td><td>PWM Output</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 27</td><td>Ponte H</td><td>B-IA</td><td>Digital Output</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 32</td><td>LDR Norte</td><td>ADC</td><td>Analog Input</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 33</td><td>LDR Sul</td><td>ADC</td><td>Analog Input</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 34</td><td>LDR Leste</td><td>ADC (somente leitura)</td><td>Analog Input</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 35</td><td>LDR Oeste</td><td>ADC (somente leitura)</td><td>Analog Input</td><td>3.3V</td></tr>
+                            <tr><td>GPIO 36</td><td>ACS712</td><td>ADC (somente leitura)</td><td>Analog Input</td><td>3.3V*</td></tr>
+                            <tr><td>GPIO 39</td><td>ZMPT101B</td><td>ADC (somente leitura)</td><td>Analog Input</td><td>3.3V*</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size:.8rem;color:var(--text-muted);margin-top:.75rem">* Requer divisor de tensão externo pois esses módulos operam com 5V</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom:1rem">
+                        <img src="midia/solar.png" alt="Solar Lab" style="filter:brightness(0) invert(1)">
+                        <span style="color:#fff">Solar<span style="color:var(--accent)">Lab</span></span>
+                    </div>
+                    <p>Sistema de rastreamento solar automatizado para placa fotovoltaica — IFSP Bauru.</p>
+                </div>
+                <div class="footer-section"><h4>Projeto</h4><ul><li><a href="index.html#projeto">Sobre</a></li><li><a href="componentes.html">Componentes</a></li><li><a href="manual.html">Manual de Ligações</a></li></ul></div>
+                <div class="footer-section"><h4>Documentação</h4><ul><li><a href="banco.html">Banco de Dados</a></li><li><a href="jogo.html">Como Jogar</a></li></ul></div>
+                <div class="footer-section"><h4>Instituição</h4><ul><li><a href="#">IFSP Bauru</a></li><li><a href="auth.html">Entrar</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 IFSP Campus Bauru. Todos os direitos reservados.</span>
+                <span>Projeto Integrador &mdash; Sistema de Rastreamento Solar Automatizado</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

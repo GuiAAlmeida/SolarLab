@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Dados — Solar Lab</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <link rel="stylesheet" href="css/banco.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo">
+                    <img src="midia/solar.png" alt="Solar Lab">
+                    <span>Solar<span style="color:var(--primary)">Lab</span></span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer">
+        <p class="nav-drawer-header">Navegação</p>
+        <a href="index.html#projeto" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Projeto
+        </a>
+        <a href="index.html#objetivos" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3c.85 0 1.67.12 2.45.33"/></svg>Objetivos
+        </a>
+        <a href="index.html#metodologia" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Metodologia
+        </a>
+        <a href="componentes.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Componentes
+        </a>
+        <a href="banco.html" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>Banco de Dados
+        </a>
+        <a href="loja.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Loja
+        </a>
+        <a href="jogo.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01M17 12h.01M7 12h.01"/></svg>Jogo
+        </a>
+        <a href="manual.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Manual
+        </a>
+        <a href="firmware.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Firmware
+        </a>
+        <a href="auth.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Entrar
+        </a>
+        <div class="nav-drawer-footer">Solar Lab &copy; 2026 &middot; IFSP Bauru</div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-banco">
+        <div class="container">
+            <div class="hero-banco-content">
+                <span class="badge" style="margin-bottom:1rem;display:inline-flex">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>
+                    Documentação Técnica
+                </span>
+                <h1>Banco de Dados</h1>
+                <p>Estrutura e documentação do banco de dados do sistema de rastreamento solar — diagramas, dicionários e esquemas relacionais.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCUMENTOS PRINCIPAIS -->
+    <section class="banco-docs-section">
+        <div class="container">
+            <div class="section-header" style="margin-bottom:2.5rem">
+                <h2 class="section-title">Documentos <span>Disponíveis</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Acesse os documentos de modelagem e estrutura do banco de dados do projeto</p>
+            </div>
+
+            <div class="banco-docs-grid">
+
+                <!-- DER Card -->
+                <div class="doc-card">
+                    <div class="doc-card-accent"></div>
+                    <div class="doc-card-body">
+                        <div class="doc-card-icon der">&#128336;</div>
+                        <span class="doc-card-badge">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+                            Modelagem
+                        </span>
+                        <h3>DER — Diagrama Entidade-Relacionamento</h3>
+                        <p>O Diagrama Entidade-Relacionamento (DER) é uma representação gráfica que descreve a estrutura lógica do banco de dados. Ele ilustra as entidades (tabelas) do sistema, seus atributos e os relacionamentos entre elas, sendo essencial para compreender como os dados do rastreamento solar são organizados e interligados.</p>
+
+                        <div class="doc-card-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Formato</span>
+                                <span class="meta-value">PDF / PNG</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Ferramenta</span>
+                                <span class="meta-value">BR Modelo</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Status</span>
+                                <span class="meta-value" style="color:var(--success)">&#10003; Disponível</span>
+                            </div>
+                        </div>
+
+                        <div class="doc-card-actions">
+                            <button onclick="baixarDER()" class="btn btn-download">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Baixar DER</button>
+                            <a href="#" onclick="visualizarDER();return false;" class="btn btn-preview">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                Visualizar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dicionário de Dados Card -->
+                <div class="doc-card">
+                    <div class="doc-card-accent" style="background:linear-gradient(90deg,var(--secondary),var(--secondary-light))"></div>
+                    <div class="doc-card-body">
+                        <div class="doc-card-icon dict">&#128196;</div>
+                        <span class="doc-card-badge">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+                            Referência
+                        </span>
+                        <h3>Dicionário de Dados</h3>
+                        <p>O Dicionário de Dados é um documento de referência que descreve em detalhes cada elemento do banco de dados: tabelas, campos, tipos de dados, restrições, chaves primárias e estrangeiras. É fundamental para documentar a semântica dos dados coletados pelo sistema de rastreamento solar, garantindo consistência e rastreabilidade.</p>
+
+                        <div class="doc-card-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Formato</span>
+                                <span class="meta-value">PDF / XLSX</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Tabelas</span>
+                                <span class="meta-value">Em definição</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Status</span>
+                                <span class="meta-value" style="color:var(--success)">&#10003; Disponível</span>
+                            </div>
+                        </div>
+
+                        <div class="doc-card-actions">
+                            <button onclick="baixarDicionario()" class="btn btn-download">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Baixar Dicionário</button>
+                            <a href="#" onclick="visualizarDicionario();return false;" class="btn btn-preview">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                Visualizar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /banco-docs-grid -->
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom:1rem">
+                        <img src="midia/solar.png" alt="Solar Lab" style="filter:brightness(0) invert(1)">
+                        <span style="color:#fff">Solar<span style="color:var(--accent)">Lab</span></span>
+                    </div>
+                    <p>Sistema de rastreamento solar automatizado para placa fotovoltaica — IFSP Bauru.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><img src="midia/Linkedin.png" alt="LinkedIn"></a>
+                        <a href="#" class="social-icon"><img src="midia/X.png" alt="X"></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Projeto</h4>
+                    <ul>
+                        <li><a href="index.html#projeto">Sobre</a></li>
+                        <li><a href="index.html#objetivos">Objetivos</a></li>
+                        <li><a href="index.html#metodologia">Metodologia</a></li>
+                        <li><a href="componentes.html">Componentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Documentação</h4>
+                    <ul>
+                        <li><a href="banco.html">Banco de Dados</a></li>
+                        <li><a href="manual.html">Manual de Ligações</a></li>
+                        <li><a href="firmware.html">Firmware</a></li>
+                        <li><a href="jogo.html">Como Jogar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Instituição</h4>
+                    <ul>
+                        <li><a href="#">IFSP Bauru</a></li>
+                        <li><a href="#">Campus</a></li>
+                        <li><a href="auth.html">Entrar</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 IFSP Campus Bauru. Todos os direitos reservados.</span>
+                <span>Projeto Integrador &mdash; Sistema de Rastreamento Solar Automatizado</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script src="js/banco.js"></script>
+</body>
+</html>
