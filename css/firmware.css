@@ -1,0 +1,79 @@
+body { font-family: 'Times New Roman', Times, serif; }
+        h1,h2,h3,h4,h5,h6 { font-family: 'Times New Roman', Times, serif; }
+
+        .hero-firmware {
+            background: linear-gradient(135deg, #060d14 0%, #1A3A52 100%);
+            padding: 5rem 0 3.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-firmware::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 80%, rgba(255,149,0,.12) 0%, transparent 60%);
+        }
+        .hero-firmware-content { position: relative; z-index: 1; }
+        .hero-firmware-content h1 { font-size: clamp(1.8rem,4vw,2.8rem); color: var(--white); margin-bottom: .75rem; }
+        .hero-firmware-content p  { color: rgba(255,255,255,.85); font-size: 1.05rem; max-width: 580px; margin: 0 auto; }
+
+        /* ======= CODE BLOCK ======= */
+        .code-section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .code-header {
+            background: #1e2530;
+            padding: 1rem 1.5rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        }
+        .code-header-left { display: flex; align-items: center; gap: .75rem; }
+        .code-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .code-title { color: #9db4cc; font-size: .88rem; font-family: monospace; }
+        .code-lang { background: rgba(255,149,0,.2); color: var(--primary); border: 1px solid rgba(255,149,0,.3); border-radius: 4px; padding: .1rem .5rem; font-size: .75rem; font-family: monospace; font-weight: 700; }
+        .code-body { background: #0d1117; padding: 0; overflow-x: auto; }
+        pre {
+            margin: 0; padding: 1.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: .82rem;
+            line-height: 1.7;
+            color: #e6edf3;
+            white-space: pre;
+        }
+        /* Syntax highlight classes */
+        .kw { color: #ff7b72; }         /* keywords */
+        .ty { color: #79c0ff; }         /* types */
+        .cm { color: #8b949e; font-style: italic; } /* comments */
+        .st { color: #a5d6ff; }         /* strings */
+        .nu { color: #79c0ff; }         /* numbers */
+        .fn { color: #d2a8ff; }         /* functions */
+        .pp { color: #ffa657; }         /* preprocessor */
+        .va { color: #ffa657; }         /* variables */
+
+        /* ======= EXPLAIN CARDS ======= */
+        .explain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .explain-card {
+            background: var(--light-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem 1.5rem;
+        }
+        .explain-card h4 { font-size: .92rem; color: var(--text); margin-bottom: .5rem; display: flex; align-items: center; gap: .5rem; }
+        .explain-card p { font-size: .85rem; color: var(--text-light); margin: 0; line-height: 1.6; }
+
+        /* ======= FORMULA TABLE ======= */
+        .formula-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+        .formula-table th { background: var(--secondary); color: var(--white); padding: .7rem 1rem; text-align: left; font-size: .8rem; text-transform: uppercase; }
+        .formula-table td { padding: .65rem 1rem; border-bottom: 1px solid var(--border); color: var(--text-light); }
+        .formula-table tr:last-child td { border-bottom: none; }
+        .formula-table tr:hover td { background: var(--light-bg); }
+        code { background: #f0f4f8; padding: .1rem .35rem; border-radius: 3px; font-family: monospace; font-size: .85em; color: var(--secondary); }

@@ -1,0 +1,139 @@
+body { font-family: 'Times New Roman', Times, serif; }
+        h1,h2,h3,h4,h5,h6 { font-family: 'Times New Roman', Times, serif; }
+
+        .hero-manual {
+            background: linear-gradient(135deg, #0a2236 0%, var(--secondary) 100%);
+            padding: 5rem 0 3.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-manual::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 30% 60%, rgba(255,149,0,.15) 0%, transparent 65%);
+        }
+        .hero-manual-content { position: relative; z-index: 1; }
+        .hero-manual-content h1 { font-size: clamp(1.8rem,4vw,2.8rem); color: var(--white); margin-bottom: .75rem; }
+        .hero-manual-content p  { color: rgba(255,255,255,.85); font-size: 1.05rem; max-width: 580px; margin: 0 auto; }
+
+        /* ======= WARNING BOX ======= */
+        .warning-box {
+            background: #FFF8E1;
+            border: 1px solid #FFC107;
+            border-left: 5px solid #FFC107;
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            display: flex; gap: 1rem; align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        .warning-box .warn-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .warning-box p { margin: 0; color: #6D4C00; font-size: 1rem; line-height: 1.75; }
+
+        /* ======= COMPONENT WIRING SECTION ======= */
+        .wiring-block {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+        }
+        .wiring-header {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            padding: 1.25rem 1.75rem;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .wiring-header-icon {
+            width: 54px; height: 54px;
+            background: rgba(255,255,255,.15);
+            border-radius: var(--radius);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.7rem;
+            flex-shrink: 0;
+        }
+        .wiring-header h2 { color: var(--white); font-size: 1.45rem; margin: 0; }
+        .wiring-header p  { color: rgba(255,255,255,.75); font-size: 1rem; margin: 0; }
+
+        .wiring-body { padding: 1.75rem; }
+        .wiring-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (max-width: 680px) { .wiring-grid { grid-template-columns: 1fr; } }
+
+        .wiring-image-box {
+            background: var(--light-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            min-height: 260px; padding: 1.5rem;
+        }
+        .wiring-image-box img { max-height: 230px; object-fit: contain; }
+
+        .wiring-desc h3 { font-size: 1.25rem; color: var(--text); margin-bottom: .75rem; }
+        .wiring-desc p  { font-size: 1.05rem; color: var(--text-light); line-height: 1.8; margin-bottom: .75rem; }
+
+        /* ======= PIN TABLE ======= */
+        .pin-table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+        .pin-table thead tr { background: var(--secondary); }
+        .pin-table th { padding: .85rem 1.1rem; color: var(--white); text-align: left; font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; }
+        .pin-table td { padding: .85rem 1.1rem; border-bottom: 1px solid var(--border); color: var(--text-light); }
+        .pin-table tr:last-child td { border-bottom: none; }
+        .pin-table tr:hover td { background: var(--light-bg); }
+        .pin-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            padding: .2rem .6rem;
+            font-size: .97rem; font-weight: 700;
+            font-family: monospace;
+        }
+        .pin-tag.esp { background: #E3F2FD; color: #1565C0; border-color: #1565C0; }
+        .pin-tag.vcc { background: #E8F5E9; color: #2E7D32; border-color: #2E7D32; }
+        .pin-tag.gnd { background: #FAFAFA; color: #333; border-color: #999; }
+
+        /* ======= WIRE DIAGRAM SVG ======= */
+        .wire-diagram {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 1.25rem;
+            overflow-x: auto;
+        }
+        .wire-diagram h4 { font-size: .9rem; color: var(--text-light); margin-bottom: 1rem; text-align: center; text-transform: uppercase; letter-spacing: .07em; }
+
+        /* ======= STEP LIST ======= */
+        .step-list { list-style: none; margin: 0; padding: 0; }
+        .step-list li {
+            display: flex; gap: .75rem; align-items: flex-start;
+            padding: .8rem 0; border-bottom: 1px dashed var(--border);
+            font-size: 1.05rem; color: var(--text-light); line-height: 1.7;
+        }
+        .step-list li:last-child { border-bottom: none; }
+        .step-num {
+            min-width: 24px; height: 24px;
+            background: var(--primary); color: var(--white);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: .75rem; font-weight: 800; flex-shrink: 0; margin-top: .05rem;
+        }
+
+        /* ======= OVERVIEW DIAGRAM ======= */
+        .overview-diagram {
+            background: linear-gradient(135deg, #0f1922 0%, #1a3a52 100%);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+        .overview-diagram h3 { color: var(--accent); text-align: center; margin-bottom: 1.5rem; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; }
+
+        /* ======= COLOR LEGEND ======= */
+        .wire-legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+        .wire-color { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; color: var(--text-light); }
+        .wire-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
